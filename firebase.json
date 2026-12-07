@@ -52,7 +52,7 @@
         ]
       },
       {
-        "source": "/",
+        "regex": "^/(.*/)?$",
         "headers": [
           {
             "key": "Cache-Control",
