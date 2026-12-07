@@ -9,7 +9,7 @@ Not affiliated with DDA or any RWA.
 | Path | What it is |
 |---|---|
 | `/` | Home page for the society |
-| `/naming-poll/` | Society naming poll: suggest up to 2 names, vote each name up or down (one vote per name) |
+| `/naming-poll/` | Society naming poll: suggest up to 2 names, upvote any names you like (one per name, not your own) |
 | `/issues/` | Society issues: status per issue, residents tap "Me too", report up to 3 new issues |
 
 ## How it works
@@ -25,7 +25,7 @@ Firestore layout:
 | Collection | Who can read | Contents |
 |---|---|---|
 | `names/{id}` | everyone | suggestions; a resident's ids are `{uid}_1`, `{uid}_2` |
-| `votes/{uid}` | everyone | `{picks: {nameId: 1 or -1}, times: {nameId: ms}}` |
+| `votes/{uid}` | everyone | `{picks: {nameId: 1}, times: {nameId: ms}}` |
 | `issues/{id}` | everyone | resident-reported issues (`{uid}_1..3`) and organiser updates to the starting list |
 | `issueVotes/{uid}` | everyone | `{picks: {issueId: ms}}` "Me too" marks |
 | `users/{uid}` | owner + organisers | name, verified email, optional flat |

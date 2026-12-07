@@ -69,6 +69,7 @@
         <form id="report-form" class="hidden mt-4 bg-white rounded-2xl border border-slatenavy-900/[.08] shadow-soft p-4 sm:p-5 space-y-3" novalidate>
             <div>
                 <label for="r-title" class="block text-sm font-medium text-slatenavy-900 mb-1">What's the issue?</label>
+                <p class="-mt-0.5 mb-1.5 text-xs text-slate-500">One issue per report, so each one can be tracked and closed on its own. Have several? Report them separately, or tap Me too if one is already listed.</p>
                 <input id="r-title" maxlength="80" required placeholder="e.g., Street light near Tower 3 not working"
                     class="w-full px-3.5 py-2.5 rounded-xl bg-stonecanvas border border-slatenavy-900/10 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-200">
             </div>
@@ -150,7 +151,8 @@
             safety:      { label: 'Safety & security', cls: 'bg-rose-50 text-rose-700' },
             maintenance: { label: 'Maintenance',       cls: 'bg-amber-50 text-amber-800' },
             rules:       { label: 'Rules & policies',  cls: 'bg-brand-50 text-brand-700' },
-            facilities:  { label: 'Facilities',        cls: 'bg-sage-50 text-sage-700' }
+            facilities:  { label: 'Facilities',        cls: 'bg-sage-50 text-sage-700' },
+            amenities:   { label: 'Amenities',         cls: 'bg-violet-50 text-violet-700' }
         };
         const STATUS = {
             open:        { label: 'Open',        cls: 'bg-amber-100 text-amber-900' },

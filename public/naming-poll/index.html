@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Name our society — MyPocket9</title>
     <!-- Open Graph / WhatsApp Link Preview Tags -->
-    <meta name="description" content="Help pick a warm, lasting name for our new home at DDA Karmayogi, Pocket 9, Narela. Suggest a name or vote names up or down.">
+    <meta name="description" content="Help pick a warm, lasting name for our new home at DDA Karmayogi, Pocket 9, Narela. Suggest a name or upvote the ones you like.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mypocket9.web.app/naming-poll/">
     <meta property="og:title" content="Name our society — DDA Karmayogi, Pocket 9">
-    <meta property="og:description" content="Neighbour-run poll for Pocket 9, Narela. Suggest a meaningful society name, or vote each idea up or down.">
+    <meta property="og:description" content="Neighbour-run poll for Pocket 9, Narela. Suggest a meaningful society name, or upvote the ones you like.">
         <meta property="og:image" content="https://mypocket9.web.app/pocket9-hero.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="675">
@@ -156,7 +156,7 @@
                 <p class="text-sm text-slate-500">DDA Karmayogi, Pocket 9, Narela</p>
                 <h1 class="mt-1 font-display font-semibold text-[28px] sm:text-4xl lg:text-[44px] leading-[1.1] tracking-[-0.02em] text-slatenavy-900">Name our society</h1>
                 <p class="mt-3 text-[15px] sm:text-base text-slate-600 leading-relaxed max-w-md">
-                    Suggest a name with meaning, and vote every idea up or down. One vote per name, change it any time.
+                    Suggest a name with meaning, and upvote every name you like. You can’t vote for your own suggestion.
                 </p>
                 <div class="mt-5 sm:mt-7 flex flex-wrap items-end justify-between gap-4">
                     <div class="flex items-end gap-6 sm:gap-8">
@@ -241,7 +241,7 @@
                                 <h2 class="font-display font-extrabold text-sm sm:text-base text-slatenavy-900 leading-tight">
                                     Top 5 Leaderboard
                                 </h2>
-                                <p class="text-[11px] text-slate-500">Ranked by score: upvotes minus downvotes</p>
+                                <p class="text-[11px] text-slate-500">Ranked by upvotes</p>
                             </div>
                         </div>
                         <span id="chart-total-badge" class="px-2.5 py-1 rounded-full bg-stonecanvas text-slatenavy-800 font-display font-bold text-[11px] shrink-0">
@@ -492,7 +492,7 @@
                     <ul class="space-y-2 text-xs text-slate-600 leading-relaxed">
                         <li class="flex items-start gap-2">
                             <i class="ph-fill ph-check-circle text-sage-600 text-sm shrink-0 mt-0.5"></i>
-                            <span><strong>Vote on every name:</strong> one vote per name, up or down. Tap the same arrow again to undo, or the other arrow to switch.</span>
+                            <span><strong>Upvote every name you like:</strong> one upvote per name, but not your own suggestion. Tap again to remove it.</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <i class="ph-fill ph-check-circle text-sage-600 text-sm shrink-0 mt-0.5"></i>
@@ -636,13 +636,14 @@
 
                 <div>
                     <label for="id-flat-input" class="block text-[11px] font-bold text-slate-500 mb-1">
-                        Flat / Tower <span class="text-slate-400 font-normal normal-case">(Optional)</span>
+                        Flat number <span class="text-slate-400 font-normal normal-case">(only organisers see this)</span>
                     </label>
                     <input
                         type="text"
                         id="id-flat-input"
                         maxlength="24"
-                        placeholder="e.g., B-402, Tower 2, or leave blank"
+                        required
+                        placeholder="e.g. B-402"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-stonecanvas/60 border border-slatenavy-900/12 text-sm font-medium text-slatenavy-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-champagne-500/35 focus:border-champagne-500"
                     >
                 </div>
@@ -901,13 +902,13 @@
         const MAX_PROPOSALS_PER_NEIGHBOUR = 2;
         const COOLDOWN_MS = 30000;
 
-        // 4 Pre-Loaded Neighbour Suggestions — Rendered at 0ms so Leaderboard is NEVER empty!
+        // Names added by the poll organisers (organisers can edit or hide them like any other)
         const SEED_SUGGESTIONS = [
             {
-                id: 'seed-ivory-heights',
-                name: 'Ivory Heights',
-                meaning: 'Inspired by Pocket 9’s sunlit cream-ivory towers, open views, and welcoming elevation.',
-                proposerName: 'Starter shortlist',
+                id: 'seed-forest-view-apartments',
+                name: 'Forest View Apartments',
+                meaning: '',
+                proposerName: 'Poll organisers',
                 proposerEmail: '',
                 proposerFlat: 'Pocket 9',
                 proposerUid: 'seed_init',
@@ -916,52 +917,7 @@
                 velocityFrozen: false,
                 frozenReason: '',
                 hidden: false,
-                createdAt: 1735689600000
-            },
-            {
-                id: 'seed-prestige-enclave',
-                name: 'Prestige Enclave',
-                meaning: 'Reflects warm community pride, peaceful green surroundings, and a well-knit residential pocket.',
-                proposerName: 'Starter shortlist',
-                proposerEmail: '',
-                proposerFlat: 'Pocket 9',
-                proposerUid: 'seed_init',
-                seedVotes: 0,
-                voters: {},
-                velocityFrozen: false,
-                frozenReason: '',
-                hidden: false,
-                createdAt: 1735689601000
-            },
-            {
-                id: 'seed-celestia-residency',
-                name: 'Celestia Residency',
-                meaning: 'Celebrates wide open skies, breezy balconies, and serene family living in Narela.',
-                proposerName: 'Starter shortlist',
-                proposerEmail: '',
-                proposerFlat: 'Pocket 9',
-                proposerUid: 'seed_init',
-                seedVotes: 0,
-                voters: {},
-                velocityFrozen: false,
-                frozenReason: '',
-                hidden: false,
-                createdAt: 1735689602000
-            },
-            {
-                id: 'seed-aurelia-heights',
-                name: 'Aurelia Heights',
-                meaning: 'Meaning "Golden", echoing the warm terracotta-gold facade accents and morning sunshine.',
-                proposerName: 'Starter shortlist',
-                proposerEmail: '',
-                proposerFlat: 'Pocket 9',
-                proposerUid: 'seed_init',
-                seedVotes: 0,
-                voters: {},
-                velocityFrozen: false,
-                frozenReason: '',
-                hidden: false,
-                createdAt: 1735689603000
+                createdAt: 1796648400000
             }
         ];
 
@@ -1051,10 +1007,12 @@
                 : {};
         }
 
-        // voters: { uid: { uid, v: 1 | -1, ts } }. "Vote count" everywhere means score = ups - downs.
+        // voters: { uid: { uid, v: 1, ts } }. Upvotes only; votes on your own suggestion are dropped in rebuildSuggestions.
         function getUpCount(item) { return Object.values(getVotersObject(item)).filter(v => v.v === 1).length; }
-        function getDownCount(item) { return Object.values(getVotersObject(item)).filter(v => v.v === -1).length; }
-        function getVoteCount(item) { return getUpCount(item) - getDownCount(item); }
+        function getVoteCount(item) { return getUpCount(item); }
+        function isOwnSuggestion(item) {
+            return !!(item && isSignedIn() && item.proposerUid && item.proposerUid === getCurrentVoterKey());
+        }
         function getVoteMarks(item) { return Object.keys(getVotersObject(item)).length; }
 
         // Signed in = a Firebase account with a verified email (Google or email link).
@@ -1288,7 +1246,7 @@
                     podiumGrid.innerHTML = `
                         <div class="rounded-2xl bg-brand-50/60 border border-dashed border-brand-200 px-4 py-5 text-center">
                             <p class="text-sm font-semibold text-slatenavy-900">No votes yet</p>
-                            <p class="text-xs text-slate-500 mt-1">Vote names up or down below. The top 5 will show here.</p>
+                            <p class="text-xs text-slate-500 mt-1">Upvote names below. The top 5 will show here.</p>
                         </div>`;
                 } else {
                     podiumGrid.innerHTML = top5.map((item, idx) => {
@@ -1304,7 +1262,7 @@
                             <span class="min-w-0 flex-1">
                                 <span class="flex items-center justify-between gap-2">
                                     <span class="font-semibold text-sm text-slatenavy-900 truncate">${escapeHTML(item.name)}${my ? `<span class="ml-1.5 text-[10px] font-semibold ${my === 1 ? 'text-brand-600' : 'text-rose-600'}">${my === 1 ? 'you ▲' : 'you ▼'}</span>` : ''}</span>
-                                    <span class="text-sm font-semibold tabular-nums ${score > 0 ? 'text-brand-700' : score < 0 ? 'text-rose-600' : 'text-slate-400'}">${score > 0 ? '+' : ''}${score}</span>
+                                    <span class="text-sm font-semibold tabular-nums ${score > 0 ? 'text-brand-700' : 'text-slate-400'}">${score}</span>
                                 </span>
                                 <span class="mt-1.5 block h-1.5 rounded-full bg-slatenavy-50 overflow-hidden">
                                     <span class="block h-full rounded-full ${rInfo.rank === 1 ? 'bg-brand-600' : 'bg-brand-200'} bar-fill" style="width:${barW}%"></span>
@@ -1354,7 +1312,7 @@
 
                 if (currentSort === 'mine' && !searchQuery.trim()) {
                     emptyTitle.textContent = 'You haven’t voted on any names yet';
-                    emptySub.textContent = 'Use the arrows on any name to vote it up or down.';
+                    emptySub.textContent = 'Tap the arrow on any name to upvote it.';
                     emptyCta.classList.add('hidden');
                 } else {
                     emptyTitle.textContent = `No matches for "${searchQuery.trim()}"`;
@@ -1370,7 +1328,6 @@
                 const rInfo = rankLookup.get(item.id) || { rank: 99, tied: false };
                 const score = getVoteCount(item);
                 const ups = getUpCount(item);
-                const downs = getDownCount(item);
                 const my = getMyVote(item);
                 const showMedal = currentSort === 'top' && rInfo.rank <= 3 && score > 0;
                 const medal = ['bg-[#FDF3D7] text-[#7A5A00] border-[#F5C451]', 'bg-[#EEF1F6] text-[#3B4457] border-[#C9D0DC]', 'bg-[#FBEBDD] text-[#7A4420] border-[#E8B58C]'][rInfo.rank - 1];
@@ -1378,7 +1335,7 @@
                     .filter(Boolean).map(escapeHTML).join(', ');
 
                 return `
-                <article id="entry-${item.id}" class="bg-white rounded-2xl border ${my === 1 ? 'border-brand-200' : my === -1 ? 'border-rose-200' : 'border-slatenavy-900/[.07]'} shadow-soft p-3 sm:p-4 flex gap-3 sm:gap-4 transition">
+                <article id="entry-${item.id}" class="bg-white rounded-2xl border ${my === 1 ? 'border-brand-200' : 'border-slatenavy-900/[.07]'} shadow-soft p-3 sm:p-4 flex gap-3 sm:gap-4 transition">
                     ${renderVoteButtonHTML(item, my, score)}
                     <div class="min-w-0 flex-1 py-1">
                         <div class="flex flex-wrap items-center gap-2">
@@ -1388,8 +1345,8 @@
                         </div>
                         ${item.meaning ? `<p class="mt-1 text-sm text-slate-600 leading-relaxed line-clamp-2">${escapeHTML(item.meaning)}</p>` : ''}
                         <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
-                            <span class="inline-flex items-center gap-1" title="Upvotes"><i class="ph-bold ph-arrow-up text-brand-600"></i>${ups}</span>
-                            <span class="inline-flex items-center gap-1" title="Downvotes"><i class="ph-bold ph-arrow-down text-rose-500"></i>${downs}</span>
+                            <span class="inline-flex items-center gap-1" title="Upvotes"><i class="ph-bold ph-arrow-up text-brand-600"></i>${ups} ${ups === 1 ? 'upvote' : 'upvotes'}</span>
+                            ${isOwnSuggestion(item) ? '<span class="px-1.5 py-0.5 rounded-md bg-slatenavy-50 text-slatenavy-800 font-medium">Your suggestion</span>' : ''}
                             ${by ? `<span class="truncate">Suggested by ${by}</span>` : ''}
                         </div>
                     </div>
@@ -1401,27 +1358,24 @@
             document.getElementById('organiser-alert-dot').classList.toggle('hidden', !hasFrozen);
         }
 
-        // Vertical vote control: up arrow, score, down arrow
+        // Vote control: one upvote button with the count. Disabled on your own suggestion.
         function renderVoteButtonHTML(item, my, score) {
             const busy = votingLockSet.has(item.id);
+            const own = isOwnSuggestion(item);
             const locked = pollConfig.pollClosed || item.velocityFrozen;
-            const dis = (busy || locked) ? 'disabled' : '';
+            const dis = (busy || locked || own) ? 'disabled' : '';
             const name = escapeHTML(item.name);
-            const upCls = my === 1 ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-400 hover:text-brand-600 hover:bg-brand-50';
-            const downCls = my === -1 ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-400 hover:text-rose-600 hover:bg-rose-50';
-            const scoreCls = score > 0 ? 'text-brand-700' : score < 0 ? 'text-rose-600' : 'text-slate-500';
+            const title = own ? 'You can’t vote for your own suggestion' : locked ? 'Voting is paused' : (my === 1 ? 'Remove your upvote' : 'Upvote');
+            const cls = my === 1
+                ? 'bg-brand-600 text-white shadow-sm border-brand-600'
+                : own ? 'bg-slatenavy-50/70 text-slate-400 border-transparent'
+                : 'bg-white text-slate-500 border-slatenavy-900/10 hover:text-brand-700 hover:border-brand-200 hover:bg-brand-50';
             return `
-            <div class="flex flex-col items-center shrink-0 w-11 rounded-xl bg-slatenavy-50/70 py-1 ${locked ? 'opacity-60' : ''}" ${locked ? 'title="Voting is paused"' : ''}>
-                <button type="button" ${dis} onclick="window.handleVote('${item.id}', 1)" aria-pressed="${my === 1}" aria-label="Upvote ${name}"
-                    class="w-9 h-8 rounded-lg flex items-center justify-center transition active:scale-90 disabled:cursor-not-allowed ${upCls}">
-                    <i class="ph-bold ph-arrow-fat-up text-[17px]"></i>
-                </button>
-                <span class="text-[15px] font-semibold tabular-nums leading-6 ${scoreCls}">${busy ? '…' : score}</span>
-                <button type="button" ${dis} onclick="window.handleVote('${item.id}', -1)" aria-pressed="${my === -1}" aria-label="Downvote ${name}"
-                    class="w-9 h-8 rounded-lg flex items-center justify-center transition active:scale-90 disabled:cursor-not-allowed ${downCls}">
-                    <i class="ph-bold ph-arrow-fat-down text-[17px]"></i>
-                </button>
-            </div>`;
+            <button type="button" ${dis} onclick="window.handleVote('${item.id}', 1)" aria-pressed="${my === 1}" aria-label="${my === 1 ? 'Remove upvote for' : 'Upvote'} ${name}" title="${title}"
+                class="shrink-0 w-12 self-start flex flex-col items-center justify-center gap-0.5 py-2 rounded-xl border transition active:scale-95 disabled:cursor-not-allowed ${locked && !own ? 'opacity-60' : ''} ${cls}">
+                <i class="${my === 1 ? 'ph-fill' : 'ph-bold'} ph-arrow-fat-up text-[18px]"></i>
+                <span class="text-[15px] font-semibold tabular-nums leading-5">${busy ? '…' : score}</span>
+            </button>`;
         }
 
         function renderIdentityWidgets() {
@@ -1599,8 +1553,8 @@
                 const times = (v && v.times) || {};
                 Object.entries((v && v.picks) || {}).forEach(([id, raw]) => {
                     const item = map.get(id);
-                    if (!item) return;
-                    const dir = raw === -1 ? -1 : 1;
+                    if (!item || raw === -1 || item.proposerUid === uid) return;
+                    const dir = 1;
                     const ts = typeof times[id] === 'number' ? times[id] : (typeof raw === 'number' && raw > 1 ? raw : 0);
                     item.voters[uid] = { uid, v: dir, ts };
                 });
@@ -1678,7 +1632,7 @@
         // =================================================================
         function requireVerifiedNeighbour(onVerified) {
             // Signed in: caller continues itself. Otherwise remember the action and run it after sign-in.
-            if (isSignedIn()) return true;
+            if (isSignedIn() && neighbourProfile.flat) return true;
             pendingActionCallback = onVerified;
             openIdentityModal();
             return false;
@@ -1704,7 +1658,7 @@
             }
 
             if (isSignedIn()) {
-                titleEl.textContent = 'Your Profile';
+                titleEl.textContent = neighbourProfile?.flat ? 'Your Profile' : 'Add your flat number';
                 document.getElementById('id-name-input').value = neighbourProfile?.name || '';
                 document.getElementById('id-email-input').value = neighbourProfile?.email || '';
                 document.getElementById('id-flat-input').value = neighbourProfile?.flat || '';
@@ -1738,6 +1692,14 @@
 
         function finishSignIn() {
             const cb = pendingActionCallback;
+            if (!neighbourProfile.flat) {
+                // New neighbour: ask for the flat number before the pending action runs
+                renderAllUI();
+                openIdentityModal();
+                pendingActionCallback = cb;
+                setTimeout(() => document.getElementById('id-flat-input').focus(), 60);
+                return;
+            }
             closeIdentityModal();
             renderAllUI();
             showToast(isCurrentUserOrganiser()
@@ -1834,7 +1796,13 @@
                 errEl.classList.remove('hidden');
                 return;
             }
-            const next = { ...neighbourProfile, name: toTitleCase(rawName), flat: sanitizeOptionalFlat(rawFlat) };
+            const flat = sanitizeOptionalFlat(rawFlat);
+            if (flat.length < 1) {
+                errEl.textContent = 'Enter your flat number, e.g. B-402.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            const next = { ...neighbourProfile, name: toTitleCase(rawName), flat };
             if (cloudReady && authUser) {
                 try {
                     await setDoc(doc(db, COL_USERS, authUser.uid), {
@@ -1849,9 +1817,11 @@
             }
             neighbourProfile = next;
             cacheProfileLocally(next);
+            const cb = pendingActionCallback;
             closeIdentityModal();
             renderAllUI();
             showToast('Profile saved.', 'success');
+            if (typeof cb === 'function') cb();
         });
 
         async function clearVerifiedNeighbour() {
@@ -1872,17 +1842,22 @@
                 showToast('Voting is paused by the poll organisers.', 'warning');
                 return;
             }
-            if (!requireVerifiedNeighbour(() => performVote(entryId, dir))) return;
-            performVote(entryId, dir);
+            if (!requireVerifiedNeighbour(() => handleVote(entryId, dir))) return;
+            const target = suggestions.find(s => s.id === entryId);
+            if (isOwnSuggestion(target)) {
+                showToast('You can’t vote for your own suggestion.', 'neutral');
+                return;
+            }
+            performVote(entryId, 1);
         }
 
-        // Same arrow again = undo; other arrow = switch. One vote per name.
+        // Tap = upvote, tap again = remove. One upvote per name, never your own.
         async function performVote(entryId, dir) {
             if (votingLockSet.has(entryId)) return;
             const target = suggestions.find(s => s.id === entryId);
-            if (!target || target.velocityFrozen) return;
+            if (!target || target.velocityFrozen || isOwnSuggestion(target)) return;
             const current = getMyVote(target);
-            const next = current === dir ? 0 : dir;
+            const next = current === 1 ? 0 : 1;
 
             votingLockSet.add(entryId);
             renderAllUI();
@@ -1891,15 +1866,16 @@
                 if (cloudReady && db && authUser) {
                     const ref = doc(db, COL_VOTES, authUser.uid);
                     const hiddenIds = new Set(suggestions.filter(s => s.hidden === true).map(s => s.id));
+                    const ownIds = new Set(suggestions.filter(s => s.proposerUid === authUser.uid).map(s => s.id));
                     await runTransaction(db, async (tx) => {
                         const snap = await tx.get(ref);
                         const data = snap.exists() ? snap.data() : {};
                         const picks = {};
                         const times = {};
-                        // Normalise old-format docs (timestamps in picks) and drop hidden names
+                        // Normalise old docs: drop downvotes, own suggestions and hidden names
                         Object.entries(data.picks || {}).forEach(([id, raw]) => {
-                            if (hiddenIds.has(id)) return;
-                            picks[id] = raw === -1 ? -1 : 1;
+                            if (hiddenIds.has(id) || ownIds.has(id) || raw === -1) return;
+                            picks[id] = 1;
                             times[id] = (data.times && typeof data.times[id] === 'number') ? data.times[id]
                                 : (typeof raw === 'number' && raw > 1 ? raw : Date.now());
                         });
@@ -1921,8 +1897,7 @@
                     target.voters = voters;
                 }
                 if (next === 1) showToast(`Upvoted "${target.name}"`, 'success');
-                else if (next === -1) showToast(`Downvoted "${target.name}"`, 'neutral');
-                else showToast(`Removed your vote on "${target.name}"`, 'neutral');
+                else showToast(`Removed your upvote on "${target.name}"`, 'neutral');
             } catch (err) {
                 console.error('Vote failed:', err);
                 showToast('Your vote was not saved. Check your connection and try again.', 'warning');
@@ -1967,7 +1942,7 @@
             if (exact) {
                 const vc = getVoteCount(exact);
                 document.getElementById('dup-exact-msg').textContent =
-                    `"${exact.name}" is already in the poll (score ${vc}). Vote for it instead of splitting support.`;
+                    `"${exact.name}" is already in the poll (${vc} upvotes). Vote for it instead of splitting support.`;
                 document.getElementById('dup-exact-vote-label').textContent = `Vote for "${exact.name}"`;
                 document.getElementById('dup-exact-vote-btn').onclick = () => jumpToExistingCard(exact.id);
                 exactBox.classList.remove('hidden');
@@ -1979,7 +1954,7 @@
                     <div class="flex items-center justify-between gap-2 bg-white border border-amber-200 rounded-xl px-3 py-2">
                         <div class="min-w-0">
                             <p class="font-bold text-slatenavy-900 truncate">${escapeHTML(item.name)}</p>
-                            <p class="text-[10px] text-amber-800">${pct}% match, score ${getVoteCount(item)}</p>
+                            <p class="text-[10px] text-amber-800">${pct}% match, ${getVoteCount(item)} upvotes</p>
                         </div>
                         <button type="button" onclick="window.jumpToExistingCard('${item.id}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slatenavy-900 text-champagne-300 font-bold text-[11px]">
                             Vote Instead
@@ -2067,7 +2042,7 @@
                 name: check.cleanName,
                 meaning: rawMeaning.slice(0, 150),
                 proposerName: (neighbourProfile.name || 'Neighbour').slice(0, 40),
-                proposerFlat: (neighbourProfile.flat || 'Pocket 9').slice(0, 24),
+                proposerFlat: 'Pocket 9',
                 proposerUid: myUid,
                 hidden: false,
                 createdAt: now
@@ -2185,7 +2160,7 @@
                 frozenEl.innerHTML = frozen.map(item => `
                     <div class="p-3 rounded-xl bg-white border border-amber-300 flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                            <p class="font-bold text-xs text-slatenavy-900 truncate">${escapeHTML(item.name)} (score ${getVoteCount(item)})</p>
+                            <p class="font-bold text-xs text-slatenavy-900 truncate">${escapeHTML(item.name)} (${getVoteCount(item)} upvotes)</p>
                             <p class="text-[11px] text-amber-800 truncate">${pollConfig.burstThreshold || 8}+ votes within ${pollConfig.windowSeconds || 120}s — check the CSV, hide if fake</p>
                         </div>
                         <button type="button" onclick="window.unfreezeSuggestion('${item.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-sage-600 text-white text-xs font-bold">
@@ -2201,8 +2176,11 @@
                 <div class="p-3 rounded-xl border ${item.hidden ? 'bg-rose-50/50 border-rose-200' : 'bg-stonecanvas/60 border-slatenavy-900/10'} flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <p class="text-xs font-bold text-slatenavy-900 truncate ${item.hidden ? 'line-through text-rose-700' : ''}">${escapeHTML(item.name)}</p>
-                        <p class="text-[11px] text-slate-500 truncate">score ${getVoteCount(item)}, ${escapeHTML(item.proposerFlat || 'Pocket 9')}</p>
+                        <p class="text-[11px] text-slate-500 truncate">${getVoteCount(item)} upvotes, by ${escapeHTML(item.proposerName || 'Neighbour')}</p>
                     </div>
+                    <div class="shrink-0 flex items-center gap-1.5">
+                    <button type="button" onclick="window.editSuggestion('${item.id}')"
+                        class="px-2.5 py-1 rounded-lg text-xs font-bold border bg-white border-slatenavy-900/15 text-slatenavy-900">Edit</button>
                     <button
                         type="button"
                         onclick="window.toggleHideSuggestion('${item.id}', ${item.hidden !== true})"
@@ -2210,6 +2188,7 @@
                     >
                         ${item.hidden ? 'Restore' : 'Hide'}
                     </button>
+                    </div>
                 </div>
             `).join('');
         }
@@ -2291,6 +2270,25 @@
             showToast('Marked as reviewed.', 'success');
         }
 
+        async function editSuggestion(id) {
+            if (!isCurrentUserOrganiser()) return;
+            const item = suggestions.find(s => s.id === id);
+            if (!item) return;
+            const rawName = window.prompt('Name (4 to 40 characters)', item.name);
+            if (rawName === null) return;
+            const name = toTitleCase(rawName.replace(/\s+/g, ' ').trim());
+            if (name.length < 4 || name.length > 40 || /<[^>]*>|https?:\/\/|www\.|@/i.test(name)) {
+                showToast('Name must be 4 to 40 characters, with no links.', 'warning');
+                return;
+            }
+            const rawMeaning = window.prompt('Meaning (optional, up to 150 characters)', item.meaning || '');
+            if (rawMeaning === null) return;
+            const meaning = rawMeaning.replace(/<[^>]*>/g, '').trim().slice(0, 150);
+            if (!(await writeNamePatch(id, { name, meaning }))) return;
+            if (!cloudReady) { item.name = name; item.meaning = meaning; renderAllUI(); renderOrganiserModalState(); }
+            showToast(`Saved "${name}".`, 'success');
+        }
+
         async function toggleHideSuggestion(id, hideVal) {
             if (!isCurrentUserOrganiser()) return;
             if (!(await writeNamePatch(id, { hidden: hideVal }))) return;
@@ -2367,26 +2365,24 @@
             const { rankLookup } = computeRankings(visible);
             const sorted = [...suggestions].sort((a, b) => getVoteCount(b) - getVoteCount(a));
 
-            const headers = ['Rank', 'Suggested Name', 'Score', 'Upvotes', 'Downvotes', 'Status', 'Proposed By', 'Block/Flat', 'Proposer Email', 'Voters (up/down / name / flat / email / time)'];
+            const headers = ['Rank', 'Suggested Name', 'Upvotes', 'Status', 'Proposed By', 'Proposer Flat', 'Proposer Email', 'Voters (name / flat / email / time)'];
             const rows = sorted.map(item => {
                 const r = rankLookup.get(item.id);
                 const rankStr = item.hidden ? 'Hidden' : (r ? `#${r.rank}${r.tied ? ' (Tie)' : ''}` : '-');
                 const flats = Object.values(getVotersObject(item))
                     .map(v => {
                         const p = profiles[v.uid] || {};
-                        return `${v.v === -1 ? 'DOWN' : 'UP'} / ${p.name || 'Unknown'} / ${p.flat || '-'} / ${p.email || v.uid} / ${v.ts ? new Date(v.ts).toISOString() : '-'}`;
+                        return `${p.name || 'Unknown'} / ${p.flat || '-'} / ${p.email || v.uid} / ${v.ts ? new Date(v.ts).toISOString() : '-'}`;
                     })
                     .join(' | ');
 
                 return [
                     rankStr,
                     item.name,
-                    String(getVoteCount(item)),
                     String(getUpCount(item)),
-                    String(getDownCount(item)),
                     item.hidden ? 'Hidden' : (item.burstFlag ? 'Burst flagged' : 'Active'),
                     item.proposerName,
-                    item.proposerFlat,
+                    (profiles[item.proposerUid] || {}).flat || '',
                     (profiles[item.proposerUid] || {}).email || '',
                     flats
                 ].map(v => { let c = String(v || ''); if (/^[=+\-@\t\r]/.test(c)) c = "'" + c; return `"${c.replace(/"/g, '""')}"`; }).join(',');
@@ -2484,14 +2480,14 @@
                 .filter(s => s.hidden !== true)
                 .sort((a, b) => getVoteCount(b) - getVoteCount(a))
                 .slice(0, 5)
-                .map((s, i) => `${i + 1}. ${s.name} (score ${getVoteCount(s)})`)
+                .map((s, i) => `${i + 1}. ${s.name} (${getVoteCount(s)} upvotes)`)
                 .join('\n');
 
             const msg =
                 `🏡 *DDA Karmayogi, Pocket 9 (Narela)*\n` +
                 `✨ *Neighbour-Run Society Naming Poll*\n\n` +
                 `Current Favourites:\n${topList}\n\n` +
-                `Vote names up or down, or suggest a new one for Pocket 9:\n${window.location.href}`;
+                `Upvote the names you like, or suggest a new one for Pocket 9:\n${window.location.href}`;
 
             window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         }
@@ -2536,6 +2532,7 @@
         window.saveBurstSettings = saveBurstSettings;
         window.unfreezeSuggestion = unfreezeSuggestion;
         window.toggleHideSuggestion = toggleHideSuggestion;
+        window.editSuggestion = editSuggestion;
         window.resetHeroPhoto = resetHeroPhoto;
         window.exportCommunityCsv = exportCommunityCsv;
 

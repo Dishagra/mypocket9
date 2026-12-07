@@ -65,7 +65,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['picks', 'times', 'updatedAt'])
         && request.resource.data.picks is map
         && request.resource.data.picks.size() <= 500
-        && request.resource.data.picks.values().hasOnly([1, -1])
+        && request.resource.data.picks.values().hasOnly([1])
         && request.resource.data.times is map
         && request.resource.data.times.size() <= 500
         && request.resource.data.updatedAt is int;
@@ -84,7 +84,7 @@ service cloud.firestore {
         && request.resource.data.title.size() >= 4
         && request.resource.data.title.size() <= 80
         && shortString(request.resource.data.details, 500)
-        && request.resource.data.category in ['safety', 'maintenance', 'rules', 'facilities']
+        && request.resource.data.category in ['safety', 'maintenance', 'rules', 'facilities', 'amenities']
         && request.resource.data.status == 'open'
         && shortString(request.resource.data.reporterName, 40)
         && request.resource.data.createdAt is int
