@@ -1,0 +1,82 @@
+rules_version = '2';
+
+// Pocket 9 naming poll.
+// Everyone can read the poll. Writing needs a Firebase account with a verified email
+// (Google or email-link sign-in). Caps are enforced here, not in the page.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+
+    function settingsPath() {
+      return /databases/$(database)/documents/config/settings;
+    }
+
+    function isOrganiser() {
+      return signedIn() && (
+        request.auth.token.email.lower() in ['dikshuarya@gmail.com', 'aryadishagra@gmail.com']
+        || (exists(settingsPath())
+            && request.auth.token.email.lower() in get(settingsPath()).data.get('coOrganiserEmails', []))
+      );
+    }
+
+    function pollOpen() {
+      return !exists(settingsPath()) || get(settingsPath()).data.get('pollClosed', false) == false;
+    }
+
+    function shortString(v, max) {
+      return v is string && v.size() <= max;
+    }
+
+    match /config/settings {
+      allow read: if true;
+      allow write: if isOrganiser();
+    }
+
+    // Suggestions. A neighbour's ids are {uid}_1 and {uid}_2, which caps proposals at 2.
+    match /names/{nameId} {
+      allow read: if true;
+      allow create: if isOrganiser() || (
+        signedIn() && pollOpen()
+        && nameId.matches(request.auth.uid + '_[12]')
+        && request.resource.data.keys().hasOnly(['name', 'meaning', 'proposerName', 'proposerFlat', 'proposerUid', 'hidden', 'createdAt'])
+        && request.resource.data.proposerUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 4
+        && request.resource.data.name.size() <= 40
+        && shortString(request.resource.data.meaning, 150)
+        && shortString(request.resource.data.proposerName, 40)
+        && shortString(request.resource.data.proposerFlat, 24)
+        && request.resource.data.hidden == false
+        && request.resource.data.createdAt is int
+      );
+      allow update, delete: if isOrganiser();
+    }
+
+    // One doc per voter: {picks: {nameId: timestampMs}, updatedAt}. At most 3 picks.
+    match /votes/{uid} {
+      allow read: if true;
+      allow create, update: if signedIn() && request.auth.uid == uid && pollOpen()
+        && request.resource.data.keys().hasOnly(['picks', 'updatedAt'])
+        && request.resource.data.picks is map
+        && request.resource.data.picks.size() <= 3
+        && request.resource.data.updatedAt is int;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Private profile (name, verified email, optional flat). Owner and organisers only.
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isOrganiser();
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'flat', 'updatedAt'])
+        && request.resource.data.email == request.auth.token.email.lower()
+        && shortString(request.resource.data.name, 40)
+        && shortString(request.resource.data.flat, 24);
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+  }
+}
