@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Name our society — MyPocket9</title>
     <!-- Open Graph / WhatsApp Link Preview Tags -->
-    <meta name="description" content="Help pick a warm, lasting name for our new home at DDA Karmayogi, Pocket 9, Narela. Suggest a name or vote for up to 3 favourites.">
+    <meta name="description" content="Help pick a warm, lasting name for our new home at DDA Karmayogi, Pocket 9, Narela. Suggest a name or vote names up or down.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mypocket9.web.app/naming-poll/">
     <meta property="og:title" content="Name our society — DDA Karmayogi, Pocket 9">
-    <meta property="og:description" content="Neighbour-run poll for Pocket 9, Narela. Suggest a meaningful society name or cast up to 3 votes for your favourites.">
+    <meta property="og:description" content="Neighbour-run poll for Pocket 9, Narela. Suggest a meaningful society name, or vote each idea up or down.">
         <meta property="og:image" content="https://mypocket9.web.app/pocket9-hero.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="675">
@@ -152,11 +152,11 @@
                      width="1200" height="675" class="absolute inset-0 w-full h-full object-cover"
                      onerror="this.classList.add('hidden')">
             </div>
-            <div class="lg:col-span-7 lg:order-1 p-5 sm:p-7 lg:p-10 flex flex-col justify-center">
+            <div class="lg:col-span-7 lg:order-1 p-5 sm:p-7 lg:p-10 flex flex-col justify-center bg-[radial-gradient(120%_120%_at_0%_0%,#EEF2FF_0%,#FFFFFF_55%)]">
                 <p class="text-sm text-slate-500">DDA Karmayogi, Pocket 9, Narela</p>
                 <h1 class="mt-1 font-display font-semibold text-[28px] sm:text-4xl lg:text-[44px] leading-[1.1] tracking-[-0.02em] text-slatenavy-900">Name our society</h1>
                 <p class="mt-3 text-[15px] sm:text-base text-slate-600 leading-relaxed max-w-md">
-                    Suggest a name with meaning, or vote for up to 3 you like. You can change your votes any time.
+                    Suggest a name with meaning, and vote every idea up or down. One vote per name, change it any time.
                 </p>
                 <div class="mt-5 sm:mt-7 flex flex-wrap items-end justify-between gap-4">
                     <div class="flex items-end gap-6 sm:gap-8">
@@ -169,8 +169,8 @@
                             <div class="mt-1.5 text-xs text-slate-500">Votes cast</div>
                         </div>
                         <div>
-                            <div id="stat-my-remaining" class="text-2xl font-semibold text-sage-600 tabular-nums leading-none">3/3</div>
-                            <div class="mt-1.5 text-xs text-slate-500">Your votes left</div>
+                            <div id="stat-my-remaining" class="text-2xl font-semibold text-brand-600 tabular-nums leading-none">0</div>
+                            <div class="mt-1.5 text-xs text-slate-500">Names you voted on</div>
                         </div>
                     </div>
                     <button type="button" onclick="window.sharePollOnWhatsApp()"
@@ -203,7 +203,7 @@
                     onclick="window.switchMobilePane('leaderboard')"
                     class="flex-1 py-2 px-3 rounded-full text-[13px] font-display font-bold transition flex items-center justify-center gap-1.5 bg-white text-slatenavy-900 shadow-xs"
                 >
-                    <i class="ph-fill ph-trophy text-champagne-500 text-sm"></i>
+                    <i class="ph-fill ph-trophy text-brand-600 text-sm"></i>
                     <span>Leaderboard</span>
                 </button>
                 <button
@@ -241,7 +241,7 @@
                                 <h2 class="font-display font-extrabold text-sm sm:text-base text-slatenavy-900 leading-tight">
                                     Top 5 Leaderboard
                                 </h2>
-                                <p class="text-[11px] text-slate-500">Live vote share across leading names</p>
+                                <p class="text-[11px] text-slate-500">Ranked by score: upvotes minus downvotes</p>
                             </div>
                         </div>
                         <span id="chart-total-badge" class="px-2.5 py-1 rounded-full bg-stonecanvas text-slatenavy-800 font-display font-bold text-[11px] shrink-0">
@@ -492,7 +492,7 @@
                     <ul class="space-y-2 text-xs text-slate-600 leading-relaxed">
                         <li class="flex items-start gap-2">
                             <i class="ph-fill ph-check-circle text-sage-600 text-sm shrink-0 mt-0.5"></i>
-                            <span><strong>Up to 3 votes per person:</strong> Change your mind any time — tap <em>Voted</em> to remove a vote, or tap a new name and pick which vote to move.</span>
+                            <span><strong>Vote on every name:</strong> one vote per name, up or down. Tap the same arrow again to undo, or the other arrow to switch.</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <i class="ph-fill ph-check-circle text-sage-600 text-sm shrink-0 mt-0.5"></i>
@@ -507,20 +507,6 @@
             </aside>
         </div>
     </main>
-
-    <!-- Swap sheet: shown when a neighbour with 3 votes taps a 4th name -->
-    <div id="swap-modal" class="hidden fixed inset-0 z-50 bg-slatenavy-950/60 flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if (event.target === this) window.closeSwapSheet()">
-        <div class="bg-white w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl shadow-2xl px-5 pt-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-6">
-            <div class="flex items-start justify-between gap-3 mb-1">
-                <h3 id="swap-title" class="font-display font-extrabold text-base text-slatenavy-900 leading-snug"></h3>
-                <button type="button" onclick="window.closeSwapSheet()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close">
-                    <i class="ph-bold ph-x text-lg"></i>
-                </button>
-            </div>
-            <p class="text-xs text-slate-500 mb-4">You have 3 votes. Pick one to move.</p>
-            <div id="swap-list" class="space-y-2"></div>
-        </div>
-    </div>
 
     <!-- ===================================================================
          WARM NEIGHBOUR-LED FOOTER (Strictly Non-Official / Non-RWA)
@@ -553,7 +539,7 @@
             <div class="flex items-start justify-between gap-3 mb-4">
                 <div>
                     <h3 id="id-modal-title" class="font-display font-extrabold text-lg text-slatenavy-900 leading-tight">Sign in to vote</h3>
-                    <p class="text-xs text-slate-500 mt-1">1 tap with Google — up to 3 votes &amp; 2 name ideas per neighbour.</p>
+                    <p class="text-xs text-slate-500 mt-1">One tap with Google. One vote per name, up to 2 name ideas each.</p>
                 </div>
                 <button type="button" onclick="window.closeIdentityModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
                     <i class="ph-bold ph-x text-lg"></i>
@@ -912,7 +898,6 @@
         const ORGANISER_EMAILS = ['dikshuarya@gmail.com', 'aryadishagra@gmail.com'];
         const DEFAULT_HERO_PHOTO_URI = '/pocket9-hero.jpg';
 
-        const MAX_VOTES_PER_NEIGHBOUR = 3;
         const MAX_PROPOSALS_PER_NEIGHBOUR = 2;
         const COOLDOWN_MS = 30000;
 
@@ -1066,9 +1051,11 @@
                 : {};
         }
 
-        function getVoteCount(item) {
-            return Object.keys(getVotersObject(item)).length;
-        }
+        // voters: { uid: { uid, v: 1 | -1, ts } }. "Vote count" everywhere means score = ups - downs.
+        function getUpCount(item) { return Object.values(getVotersObject(item)).filter(v => v.v === 1).length; }
+        function getDownCount(item) { return Object.values(getVotersObject(item)).filter(v => v.v === -1).length; }
+        function getVoteCount(item) { return getUpCount(item) - getDownCount(item); }
+        function getVoteMarks(item) { return Object.keys(getVotersObject(item)).length; }
 
         // Signed in = a Firebase account with a verified email (Google or email link).
         // In Local Preview (no Firebase config) a throwaway preview profile stands in.
@@ -1082,9 +1069,14 @@
             return 'local_guest';
         }
 
+        function getMyVote(item) {
+            if (!isSignedIn()) return 0;
+            const mine = getVotersObject(item)[getCurrentVoterKey()];
+            return mine ? mine.v : 0;
+        }
+
         function hasNeighbourVoted(item) {
-            if (!isSignedIn()) return false;
-            return !!getVotersObject(item)[getCurrentVoterKey()];
+            return getMyVote(item) !== 0;
         }
 
         function getMyVoteTotal() {
@@ -1219,7 +1211,7 @@
             const limit = Math.max(3, Number(pollConfig.burstThreshold) || 8);
             const winMs = Math.max(30, Number(pollConfig.windowSeconds) || 120) * 1000;
             const real = Object.values(votersMap)
-                .filter(v => v && typeof v.ts === 'number' && v.ts > sinceTs)
+                .filter(v => v && v.v === 1 && typeof v.ts === 'number' && v.ts > sinceTs)
                 .sort((a, b) => a.ts - b.ts);
             if (real.length < limit) return false;
             let left = 0;
@@ -1259,15 +1251,14 @@
         function renderAllUI() {
             const visibleItems = suggestions.filter(s => s.hidden !== true);
             const totalNames = visibleItems.length;
-            const totalVotes = visibleItems.reduce((acc, s) => acc + getVoteCount(s), 0);
+            const totalVotes = visibleItems.reduce((acc, s) => acc + getVoteMarks(s), 0);
             const highestVotes = visibleItems.reduce((m, s) => Math.max(m, getVoteCount(s)), 1);
             const myVotesUsed = getMyVoteTotal();
-            const myVotesLeft = Math.max(0, MAX_VOTES_PER_NEIGHBOUR - myVotesUsed);
 
             // Top stats
             document.getElementById('stat-names-count').textContent = totalNames.toLocaleString();
             document.getElementById('stat-votes-count').textContent = totalVotes.toLocaleString();
-            document.getElementById('stat-my-remaining').textContent = `${myVotesLeft}/${MAX_VOTES_PER_NEIGHBOUR}`;
+            document.getElementById('stat-my-remaining').textContent = String(myVotesUsed);
 
             // Poll closed banner
             document.getElementById('poll-closed-banner').classList.toggle('hidden', !pollConfig.pollClosed);
@@ -1283,60 +1274,45 @@
             // Compute Rankings
             const { ordered, rankLookup } = computeRankings(visibleItems);
 
-            // Render Top 5 Graphical Horizontal Bar Chart (shown unless actively searching/filtering)
+            // Top 5 by score
             const podiumSec = document.getElementById('podium-section');
             const podiumGrid = document.getElementById('podium-grid');
             const chartBadge = document.getElementById('chart-total-badge');
-            if (searchQuery.trim() === '' && currentSort !== 'mine' && ordered.length > 0 && totalVotes > 0) {
+            if (searchQuery.trim() === '' && currentSort !== 'mine' && ordered.length > 0) {
                 podiumSec.classList.remove('hidden');
                 const top5 = ordered.slice(0, 5);
-                if (chartBadge) {
-                    chartBadge.textContent = `Top ${top5.length} • ${totalVotes} ${totalVotes === 1 ? 'vote' : 'votes'}`;
+                if (chartBadge) chartBadge.textContent = `${totalVotes} ${totalVotes === 1 ? 'vote' : 'votes'}`;
+                const medal = ['bg-[#F5C451] text-[#5B4300]', 'bg-[#D9DEE7] text-[#3B4457]', 'bg-[#E8B58C] text-[#5A3313]', 'bg-slate-100 text-slate-500', 'bg-slate-100 text-slate-500'];
+
+                if (totalVotes === 0) {
+                    podiumGrid.innerHTML = `
+                        <div class="rounded-2xl bg-brand-50/60 border border-dashed border-brand-200 px-4 py-5 text-center">
+                            <p class="text-sm font-semibold text-slatenavy-900">No votes yet</p>
+                            <p class="text-xs text-slate-500 mt-1">Vote names up or down below. The top 5 will show here.</p>
+                        </div>`;
+                } else {
+                    podiumGrid.innerHTML = top5.map((item, idx) => {
+                        const rInfo = rankLookup.get(item.id) || { rank: idx + 1, tied: false };
+                        const score = getVoteCount(item);
+                        const barW = score > 0 ? Math.max(6, Math.round((score / highestVotes) * 100)) : 0;
+                        const my = getMyVote(item);
+                        return `
+                        <button type="button" onclick="window.jumpToExistingCard('${item.id}')"
+                            class="w-full text-left rounded-xl px-2 py-1.5 -mx-2 hover:bg-slatenavy-50 transition flex items-center gap-3"
+                            title="Jump to ${escapeHTML(item.name)}">
+                            <span class="w-6 h-6 rounded-full ${medal[Math.min(rInfo.rank - 1, 4)]} text-[11px] font-bold flex items-center justify-center shrink-0">${rInfo.rank}</span>
+                            <span class="min-w-0 flex-1">
+                                <span class="flex items-center justify-between gap-2">
+                                    <span class="font-semibold text-sm text-slatenavy-900 truncate">${escapeHTML(item.name)}${my ? `<span class="ml-1.5 text-[10px] font-semibold ${my === 1 ? 'text-brand-600' : 'text-rose-600'}">${my === 1 ? 'you ▲' : 'you ▼'}</span>` : ''}</span>
+                                    <span class="text-sm font-semibold tabular-nums ${score > 0 ? 'text-brand-700' : score < 0 ? 'text-rose-600' : 'text-slate-400'}">${score > 0 ? '+' : ''}${score}</span>
+                                </span>
+                                <span class="mt-1.5 block h-1.5 rounded-full bg-slatenavy-50 overflow-hidden">
+                                    <span class="block h-full rounded-full ${rInfo.rank === 1 ? 'bg-brand-600' : 'bg-brand-200'} bar-fill" style="width:${barW}%"></span>
+                                </span>
+                            </span>
+                        </button>`;
+                    }).join('');
                 }
-
-                const barPalettes = [
-                    { bar: 'bg-gradient-to-r from-champagne-500 to-champagne-400', num: 'bg-champagne-500 text-slatenavy-950' },
-                    { bar: 'bg-slatenavy-800', num: 'bg-slatenavy-900 text-white' },
-                    { bar: 'bg-slatenavy-700/85', num: 'bg-slate-200 text-slatenavy-900' },
-                    { bar: 'bg-sage-600/80', num: 'bg-stonecanvas text-slate-700' },
-                    { bar: 'bg-slate-400', num: 'bg-stonecanvas text-slate-600' }
-                ];
-
-                podiumGrid.innerHTML = top5.map((item, idx) => {
-                    const rInfo = rankLookup.get(item.id) || { rank: idx + 1, tied: false };
-                    const votes = getVoteCount(item);
-                    const voted = hasNeighbourVoted(item);
-                    const share = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
-                    const barW = votes > 0 ? Math.max(8, Math.round((votes / highestVotes) * 100)) : 0;
-                    const pal = barPalettes[Math.min(idx, 4)];
-
-                    return `
-                    <button
-                        type="button"
-                        onclick="window.jumpToExistingCard('${item.id}')"
-                        class="w-full text-left group rounded-2xl p-2 -mx-2 hover:bg-stonecanvas/70 transition focus:outline-none"
-                        title="Jump to ${escapeHTML(item.name)}"
-                    >
-                        <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="w-5 h-5 rounded-md ${pal.num} font-display font-extrabold text-[10px] flex items-center justify-center shrink-0">
-                                    ${rInfo.rank}
-                                </span>
-                                <span class="font-display font-bold text-xs sm:text-sm text-slatenavy-900 truncate group-hover:text-champagne-700 transition">
-                                    ${escapeHTML(item.name)}
-                                </span>
-                                ${voted ? '<span class="px-1.5 py-0.5 rounded-full bg-sage-50 border border-sage-600/20 text-sage-700 text-[9px] font-bold shrink-0">Voted</span>' : ''}
-                                ${rInfo.tied ? '<span class="text-[10px] font-semibold text-slate-400 shrink-0">Tie</span>' : ''}
-                            </div>
-                            <div class="text-xs font-bold text-slatenavy-900 shrink-0 tabular-nums">
-                                ${votes} <span class="text-[11px] font-medium text-slate-400">(${share}%)</span>
-                            </div>
-                        </div>
-                        <div class="w-full h-2.5 sm:h-3 rounded-full bg-stonecanvas overflow-hidden">
-                            <div class="h-full ${voted ? 'bg-sage-600' : pal.bar} rounded-full bar-fill" style="width:${barW}%"></div>
-                        </div>
-                    </button>`;
-                }).join('');
             } else {
                 podiumSec.classList.add('hidden');
             }
@@ -1378,7 +1354,7 @@
 
                 if (currentSort === 'mine' && !searchQuery.trim()) {
                     emptyTitle.textContent = 'You haven’t voted on any names yet';
-                    emptySub.textContent = 'Tap +1 Vote on up to 3 suggestions you’d love for Pocket 9.';
+                    emptySub.textContent = 'Use the arrows on any name to vote it up or down.';
                     emptyCta.classList.add('hidden');
                 } else {
                     emptyTitle.textContent = `No matches for "${searchQuery.trim()}"`;
@@ -1392,71 +1368,29 @@
 
             cardsContainer.innerHTML = list.map(item => {
                 const rInfo = rankLookup.get(item.id) || { rank: 99, tied: false };
-                const votes = getVoteCount(item);
-                const voted = hasNeighbourVoted(item);
-                const share = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
-                const barW = votes > 0 ? Math.max(6, Math.round((votes / highestVotes) * 100)) : 0;
-
-                const rankNum = currentSort === 'fair' ? '•' : String(rInfo.rank).padStart(2, '0');
-                let rankColor = 'text-slate-400';
-                let accentRing = 'hairline-border';
-                if (currentSort !== 'fair') {
-                    if (rInfo.rank === 1) {
-                        rankColor = 'text-champagne-600';
-                        accentRing = 'border border-champagne-300/80';
-                    } else if (rInfo.rank === 2) {
-                        rankColor = 'text-slatenavy-700';
-                    } else if (rInfo.rank === 3) {
-                        rankColor = 'text-amber-700';
-                    }
-                }
-
-                const flatTag = (item.proposerFlat && item.proposerFlat !== 'Pocket 9')
-                    ? `<span class="text-[11px] font-medium text-slate-400">· ${escapeHTML(item.proposerFlat)}</span>`
-                    : '';
+                const score = getVoteCount(item);
+                const ups = getUpCount(item);
+                const downs = getDownCount(item);
+                const my = getMyVote(item);
+                const showMedal = currentSort === 'top' && rInfo.rank <= 3 && score > 0;
+                const medal = ['bg-[#FDF3D7] text-[#7A5A00] border-[#F5C451]', 'bg-[#EEF1F6] text-[#3B4457] border-[#C9D0DC]', 'bg-[#FBEBDD] text-[#7A4420] border-[#E8B58C]'][rInfo.rank - 1];
+                const by = [item.proposerName, item.proposerFlat && item.proposerFlat !== 'Pocket 9' ? item.proposerFlat : '']
+                    .filter(Boolean).map(escapeHTML).join(', ');
 
                 return `
-                <article id="entry-${item.id}" class="card-lift bg-white rounded-2xl ${accentRing} shadow-soft p-4 sm:p-5">
-                    <div class="flex items-start justify-between gap-3">
-                        <!-- Minimal Rank Numeral -->
-                        <div class="w-7 pt-0.5 text-center shrink-0 ${currentSort === 'fair' ? 'hidden' : ''}">
-                            <span class="font-display font-extrabold text-sm ${rankColor} leading-none">${rankNum}</span>
-                            ${rInfo.tied && currentSort !== 'fair' ? '<span class="block text-[9px] font-bold text-slate-400 mt-0.5">Tie</span>' : ''}
+                <article id="entry-${item.id}" class="bg-white rounded-2xl border ${my === 1 ? 'border-brand-200' : my === -1 ? 'border-rose-200' : 'border-slatenavy-900/[.07]'} shadow-soft p-3 sm:p-4 flex gap-3 sm:gap-4 transition">
+                    ${renderVoteButtonHTML(item, my, score)}
+                    <div class="min-w-0 flex-1 py-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h4 class="font-display font-semibold text-[17px] tracking-[-0.01em] text-slatenavy-900 leading-snug">${escapeHTML(item.name)}</h4>
+                            ${showMedal ? `<span class="px-2 py-0.5 rounded-full border ${medal} text-[11px] font-semibold">#${rInfo.rank}${rInfo.tied ? ' tie' : ''}</span>` : ''}
+                            ${item.velocityFrozen ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-semibold">Under review</span>' : ''}
                         </div>
-
-                        <!-- Main Name & Meaning -->
-                        <div class="min-w-0 flex-1">
-                            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                                <h4 class="font-display font-semibold text-base sm:text-[17px] tracking-[-0.01em] text-slatenavy-900 leading-snug">
-                                    ${escapeHTML(item.name)}
-                                </h4>
-                                ${flatTag}
-                                ${item.velocityFrozen ? `
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">
-                                        <i class="ph-fill ph-pause"></i> Review
-                                    </span>
-                                ` : ''}
-                            </div>
-
-                            ${item.meaning ? `
-                                <p class="mt-1 text-xs sm:text-[13px] text-slate-500 leading-relaxed line-clamp-2">
-                                    ${escapeHTML(item.meaning)}
-                                </p>
-                            ` : ''}
-
-                            <div class="mt-3 flex items-center gap-2.5">
-                                <div class="flex-1 h-1 bg-slate-100 rounded-full overflow-hidden">
-                                    <div class="h-full ${voted ? 'bg-sage-600' : (rInfo.rank === 1 && currentSort !== 'fair' ? 'bg-champagne-500' : 'bg-slatenavy-800/80')} rounded-full bar-fill" style="width:${barW}%"></div>
-                                </div>
-                                <span class="text-[11px] font-semibold text-slatenavy-900 shrink-0 tabular-nums">
-                                    ${votes} <span class="text-slate-400 font-normal">(${share}%)</span>
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Sleek Pill Vote Button -->
-                        <div class="shrink-0">
-                            ${renderVoteButtonHTML(item, voted, false)}
+                        ${item.meaning ? `<p class="mt-1 text-sm text-slate-600 leading-relaxed line-clamp-2">${escapeHTML(item.meaning)}</p>` : ''}
+                        <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                            <span class="inline-flex items-center gap-1" title="Upvotes"><i class="ph-bold ph-arrow-up text-brand-600"></i>${ups}</span>
+                            <span class="inline-flex items-center gap-1" title="Downvotes"><i class="ph-bold ph-arrow-down text-rose-500"></i>${downs}</span>
+                            ${by ? `<span class="truncate">Suggested by ${by}</span>` : ''}
                         </div>
                     </div>
                 </article>`;
@@ -1467,41 +1401,27 @@
             document.getElementById('organiser-alert-dot').classList.toggle('hidden', !hasFrozen);
         }
 
-        function renderVoteButtonHTML(item, voted, fullWidth) {
+        // Vertical vote control: up arrow, score, down arrow
+        function renderVoteButtonHTML(item, my, score) {
             const busy = votingLockSet.has(item.id);
-            const wClass = fullWidth ? 'w-full py-2 px-3' : 'min-w-[68px] sm:min-w-[82px] py-1.5 px-3';
-
-            if (pollConfig.pollClosed || item.velocityFrozen) {
-                return `
-                <button type="button" disabled class="${wClass} rounded-full bg-slate-100 text-slate-400 font-display font-semibold text-xs cursor-not-allowed flex items-center justify-center gap-1">
-                    <i class="ph-bold ph-lock-key"></i>
-                    <span>Paused</span>
-                </button>`;
-            }
-
-            if (voted) {
-                return `
-                <button
-                    type="button"
-                    onclick="window.handleVoteToggle('${item.id}')"
-                    ${busy ? 'disabled' : ''}
-                    class="${wClass} rounded-full bg-sage-600 hover:bg-sage-700 text-white font-display font-bold text-xs shadow-2xs transition active:scale-95 flex items-center justify-center gap-1"
-                >
-                    <i class="ph-bold ph-check text-xs"></i>
-                    <span>${busy ? '...' : 'Voted'}</span>
-                </button>`;
-            }
-
+            const locked = pollConfig.pollClosed || item.velocityFrozen;
+            const dis = (busy || locked) ? 'disabled' : '';
+            const name = escapeHTML(item.name);
+            const upCls = my === 1 ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-400 hover:text-brand-600 hover:bg-brand-50';
+            const downCls = my === -1 ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-400 hover:text-rose-600 hover:bg-rose-50';
+            const scoreCls = score > 0 ? 'text-brand-700' : score < 0 ? 'text-rose-600' : 'text-slate-500';
             return `
-            <button
-                type="button"
-                onclick="window.handleVoteToggle('${item.id}')"
-                ${busy ? 'disabled' : ''}
-                class="${wClass} rounded-full bg-stonecanvas hover:bg-slatenavy-900 text-slatenavy-900 hover:text-white border border-slatenavy-900/15 font-display font-bold text-xs transition active:scale-95 flex items-center justify-center gap-1"
-            >
-                <i class="ph-bold ph-thumbs-up text-champagne-600 text-xs"></i>
-                <span>${busy ? '...' : '+1'}</span>
-            </button>`;
+            <div class="flex flex-col items-center shrink-0 w-11 rounded-xl bg-slatenavy-50/70 py-1 ${locked ? 'opacity-60' : ''}" ${locked ? 'title="Voting is paused"' : ''}>
+                <button type="button" ${dis} onclick="window.handleVote('${item.id}', 1)" aria-pressed="${my === 1}" aria-label="Upvote ${name}"
+                    class="w-9 h-8 rounded-lg flex items-center justify-center transition active:scale-90 disabled:cursor-not-allowed ${upCls}">
+                    <i class="ph-bold ph-arrow-fat-up text-[17px]"></i>
+                </button>
+                <span class="text-[15px] font-semibold tabular-nums leading-6 ${scoreCls}">${busy ? '…' : score}</span>
+                <button type="button" ${dis} onclick="window.handleVote('${item.id}', -1)" aria-pressed="${my === -1}" aria-label="Downvote ${name}"
+                    class="w-9 h-8 rounded-lg flex items-center justify-center transition active:scale-90 disabled:cursor-not-allowed ${downCls}">
+                    <i class="ph-bold ph-arrow-fat-down text-[17px]"></i>
+                </button>
+            </div>`;
         }
 
         function renderIdentityWidgets() {
@@ -1676,9 +1596,13 @@
                 });
             });
             Object.entries(votesByUid).forEach(([uid, v]) => {
-                Object.entries((v && v.picks) || {}).forEach(([id, ts]) => {
+                const times = (v && v.times) || {};
+                Object.entries((v && v.picks) || {}).forEach(([id, raw]) => {
                     const item = map.get(id);
-                    if (item) item.voters[uid] = { uid, ts: typeof ts === 'number' ? ts : 0 };
+                    if (!item) return;
+                    const dir = raw === -1 ? -1 : 1;
+                    const ts = typeof times[id] === 'number' ? times[id] : (typeof raw === 'number' && raw > 1 ? raw : 0);
+                    item.voters[uid] = { uid, v: dir, ts };
                 });
             });
             suggestions = Array.from(map.values()).map(s => ({
@@ -1943,26 +1867,22 @@
         // =================================================================
         // 7. VOTING & SUGGESTION SUBMISSION (Cloud + Seamless Local Fallback)
         // =================================================================
-        function handleVoteToggle(entryId) {
+        function handleVote(entryId, dir) {
             if (pollConfig.pollClosed) {
-                showToast('Voting is currently paused by the poll organisers.', 'warning');
+                showToast('Voting is paused by the poll organisers.', 'warning');
                 return;
             }
-            if (!requireVerifiedNeighbour(() => performVoteToggle(entryId))) return;
-            performVoteToggle(entryId);
+            if (!requireVerifiedNeighbour(() => performVote(entryId, dir))) return;
+            performVote(entryId, dir);
         }
 
-        async function performVoteToggle(entryId, swapOutId = null) {
+        // Same arrow again = undo; other arrow = switch. One vote per name.
+        async function performVote(entryId, dir) {
             if (votingLockSet.has(entryId)) return;
             const target = suggestions.find(s => s.id === entryId);
             if (!target || target.velocityFrozen) return;
-
-            const alreadyVoted = hasNeighbourVoted(target);
-            if (!alreadyVoted && !swapOutId && getMyVoteTotal() >= MAX_VOTES_PER_NEIGHBOUR) {
-                openSwapSheet(entryId);
-                return;
-            }
-            const swapOut = swapOutId ? suggestions.find(s => s.id === swapOutId) : null;
+            const current = getMyVote(target);
+            const next = current === dir ? 0 : dir;
 
             votingLockSet.add(entryId);
             renderAllUI();
@@ -1971,82 +1891,45 @@
                 if (cloudReady && db && authUser) {
                     const ref = doc(db, COL_VOTES, authUser.uid);
                     const hiddenIds = new Set(suggestions.filter(s => s.hidden === true).map(s => s.id));
-                    let action = 'added';
-
                     await runTransaction(db, async (tx) => {
                         const snap = await tx.get(ref);
-                        const picks = { ...((snap.exists() && snap.data().picks) || {}) };
-                        // Votes on names the organisers hid no longer count, so free those slots
-                        Object.keys(picks).forEach(id => { if (hiddenIds.has(id)) delete picks[id]; });
-                        if (swapOutId) delete picks[swapOutId];
-                        if (picks[entryId]) {
+                        const data = snap.exists() ? snap.data() : {};
+                        const picks = {};
+                        const times = {};
+                        // Normalise old-format docs (timestamps in picks) and drop hidden names
+                        Object.entries(data.picks || {}).forEach(([id, raw]) => {
+                            if (hiddenIds.has(id)) return;
+                            picks[id] = raw === -1 ? -1 : 1;
+                            times[id] = (data.times && typeof data.times[id] === 'number') ? data.times[id]
+                                : (typeof raw === 'number' && raw > 1 ? raw : Date.now());
+                        });
+                        if (next === 0) {
                             delete picks[entryId];
-                            action = 'removed';
+                            delete times[entryId];
                         } else {
-                            if (Object.keys(picks).length >= MAX_VOTES_PER_NEIGHBOUR) throw new Error('MAX_VOTES');
-                            picks[entryId] = Date.now();
-                            action = 'added';
+                            picks[entryId] = next;
+                            times[entryId] = Date.now();
                         }
-                        tx.set(ref, { picks, updatedAt: Date.now() });
+                        tx.set(ref, { picks, times, updatedAt: Date.now() });
                     });
-
-                    if (action === 'added' && swapOut) showToast(`Moved your vote from "${swapOut.name}" to "${target.name}"`, 'success');
-                    else if (action === 'added') showToast(`+1 Vote for "${target.name}"`, 'success');
-                    else showToast(`Removed vote from "${target.name}"`, 'neutral');
                 } else if (!cloudReady) {
                     // Local Preview only
-                    const key = getCurrentVoterKey();
-                    if (swapOut) {
-                        const sv = { ...getVotersObject(swapOut) };
-                        delete sv[key];
-                        swapOut.voters = sv;
-                    }
                     const voters = { ...getVotersObject(target) };
-                    if (voters[key]) {
-                        delete voters[key];
-                        showToast(`Removed vote from "${target.name}"`, 'neutral');
-                    } else {
-                        voters[key] = { uid: key, ts: Date.now() };
-                        showToast(`+1 Vote for "${target.name}"`, 'success');
-                    }
+                    const key = getCurrentVoterKey();
+                    if (next === 0) delete voters[key];
+                    else voters[key] = { uid: key, v: next, ts: Date.now() };
                     target.voters = voters;
                 }
+                if (next === 1) showToast(`Upvoted "${target.name}"`, 'success');
+                else if (next === -1) showToast(`Downvoted "${target.name}"`, 'neutral');
+                else showToast(`Removed your vote on "${target.name}"`, 'neutral');
             } catch (err) {
-                if (err?.message === 'MAX_VOTES') {
-                    showToast(`You’ve used all ${MAX_VOTES_PER_NEIGHBOUR} votes. Remove one first.`, 'warning');
-                } else {
-                    console.error('Vote failed:', err);
-                    showToast('Your vote was not saved. Check your connection and try again.', 'warning');
-                }
+                console.error('Vote failed:', err);
+                showToast('Your vote was not saved. Check your connection and try again.', 'warning');
             } finally {
                 votingLockSet.delete(entryId);
                 renderAllUI();
             }
-        }
-
-        function openSwapSheet(newId) {
-            const target = suggestions.find(s => s.id === newId);
-            const mine = suggestions.filter(s => s.hidden !== true && hasNeighbourVoted(s));
-            document.getElementById('swap-title').textContent = `Vote for "${target ? target.name : ''}" instead of…`;
-            document.getElementById('swap-list').innerHTML = mine.map(item => `
-                <button type="button" data-new="${escapeHTML(newId)}" data-old="${escapeHTML(item.id)}"
-                    onclick="window.confirmSwap(this.dataset.new, this.dataset.old)"
-                    class="w-full flex items-center justify-between gap-3 p-3 rounded-2xl bg-stonecanvas hover:bg-champagne-50 border border-slatenavy-900/10 text-left transition">
-                    <span class="font-display font-bold text-sm text-slatenavy-900 truncate">${escapeHTML(item.name)}</span>
-                    <span class="shrink-0 text-xs font-bold text-champagne-700">Swap out</span>
-                </button>`).join('');
-            document.getElementById('swap-modal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeSwapSheet() {
-            document.getElementById('swap-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        function confirmSwap(newId, oldId) {
-            closeSwapSheet();
-            performVoteToggle(newId, oldId);
         }
 
         // Real-time Fuzzy Duplicate & Title-Case Inspector on Suggestion Input
@@ -2084,7 +1967,7 @@
             if (exact) {
                 const vc = getVoteCount(exact);
                 document.getElementById('dup-exact-msg').textContent =
-                    `"${exact.name}" is already in the poll with ${vc} ${vc === 1 ? 'vote' : 'votes'}. Vote for it instead of splitting support!`;
+                    `"${exact.name}" is already in the poll (score ${vc}). Vote for it instead of splitting support.`;
                 document.getElementById('dup-exact-vote-label').textContent = `Vote for "${exact.name}"`;
                 document.getElementById('dup-exact-vote-btn').onclick = () => jumpToExistingCard(exact.id);
                 exactBox.classList.remove('hidden');
@@ -2096,7 +1979,7 @@
                     <div class="flex items-center justify-between gap-2 bg-white border border-amber-200 rounded-xl px-3 py-2">
                         <div class="min-w-0">
                             <p class="font-bold text-slatenavy-900 truncate">${escapeHTML(item.name)}</p>
-                            <p class="text-[10px] text-amber-800">${pct}% match • ${getVoteCount(item)} votes</p>
+                            <p class="text-[10px] text-amber-800">${pct}% match, score ${getVoteCount(item)}</p>
                         </div>
                         <button type="button" onclick="window.jumpToExistingCard('${item.id}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slatenavy-900 text-champagne-300 font-bold text-[11px]">
                             Vote Instead
@@ -2302,7 +2185,7 @@
                 frozenEl.innerHTML = frozen.map(item => `
                     <div class="p-3 rounded-xl bg-white border border-amber-300 flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                            <p class="font-bold text-xs text-slatenavy-900 truncate">${escapeHTML(item.name)} (${getVoteCount(item)} votes)</p>
+                            <p class="font-bold text-xs text-slatenavy-900 truncate">${escapeHTML(item.name)} (score ${getVoteCount(item)})</p>
                             <p class="text-[11px] text-amber-800 truncate">${pollConfig.burstThreshold || 8}+ votes within ${pollConfig.windowSeconds || 120}s — check the CSV, hide if fake</p>
                         </div>
                         <button type="button" onclick="window.unfreezeSuggestion('${item.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-sage-600 text-white text-xs font-bold">
@@ -2318,7 +2201,7 @@
                 <div class="p-3 rounded-xl border ${item.hidden ? 'bg-rose-50/50 border-rose-200' : 'bg-stonecanvas/60 border-slatenavy-900/10'} flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <p class="text-xs font-bold text-slatenavy-900 truncate ${item.hidden ? 'line-through text-rose-700' : ''}">${escapeHTML(item.name)}</p>
-                        <p class="text-[11px] text-slate-500 truncate">${getVoteCount(item)} votes • ${escapeHTML(item.proposerFlat || 'Pocket 9')}</p>
+                        <p class="text-[11px] text-slate-500 truncate">score ${getVoteCount(item)}, ${escapeHTML(item.proposerFlat || 'Pocket 9')}</p>
                     </div>
                     <button
                         type="button"
@@ -2484,14 +2367,14 @@
             const { rankLookup } = computeRankings(visible);
             const sorted = [...suggestions].sort((a, b) => getVoteCount(b) - getVoteCount(a));
 
-            const headers = ['Rank', 'Suggested Name', 'Votes', 'Status', 'Proposed By', 'Block/Flat', 'Proposer Email', 'Voters (name / flat / email / time)'];
+            const headers = ['Rank', 'Suggested Name', 'Score', 'Upvotes', 'Downvotes', 'Status', 'Proposed By', 'Block/Flat', 'Proposer Email', 'Voters (up/down / name / flat / email / time)'];
             const rows = sorted.map(item => {
                 const r = rankLookup.get(item.id);
                 const rankStr = item.hidden ? 'Hidden' : (r ? `#${r.rank}${r.tied ? ' (Tie)' : ''}` : '-');
                 const flats = Object.values(getVotersObject(item))
                     .map(v => {
                         const p = profiles[v.uid] || {};
-                        return `${p.name || 'Unknown'} / ${p.flat || '-'} / ${p.email || v.uid} / ${new Date(v.ts).toISOString()}`;
+                        return `${v.v === -1 ? 'DOWN' : 'UP'} / ${p.name || 'Unknown'} / ${p.flat || '-'} / ${p.email || v.uid} / ${v.ts ? new Date(v.ts).toISOString() : '-'}`;
                     })
                     .join(' | ');
 
@@ -2499,6 +2382,8 @@
                     rankStr,
                     item.name,
                     String(getVoteCount(item)),
+                    String(getUpCount(item)),
+                    String(getDownCount(item)),
                     item.hidden ? 'Hidden' : (item.burstFlag ? 'Burst flagged' : 'Active'),
                     item.proposerName,
                     item.proposerFlat,
@@ -2565,7 +2450,7 @@
                 const btn = document.getElementById(`filter-${k}`);
                 if (!btn) return;
                 btn.className = k === mode
-                    ? 'px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slatenavy-900 text-white flex items-center gap-1'
+                    ? 'px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition bg-brand-600 text-white flex items-center gap-1'
                     : 'px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-stonecanvas text-slate-600 hover:text-slatenavy-900 flex items-center gap-1';
             });
             renderAllUI();
@@ -2599,14 +2484,14 @@
                 .filter(s => s.hidden !== true)
                 .sort((a, b) => getVoteCount(b) - getVoteCount(a))
                 .slice(0, 5)
-                .map((s, i) => `${i + 1}. ${s.name} (${getVoteCount(s)} votes)`)
+                .map((s, i) => `${i + 1}. ${s.name} (score ${getVoteCount(s)})`)
                 .join('\n');
 
             const msg =
                 `🏡 *DDA Karmayogi, Pocket 9 (Narela)*\n` +
                 `✨ *Neighbour-Run Society Naming Poll*\n\n` +
                 `Current Favourites:\n${topList}\n\n` +
-                `Vote for your top 3 favourites or suggest a new name for our Pocket 9 community:\n${window.location.href}`;
+                `Vote names up or down, or suggest a new one for Pocket 9:\n${window.location.href}`;
 
             window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         }
@@ -2637,9 +2522,7 @@
         window.attemptGoogleSignIn = attemptGoogleSignIn;
         window.sendEmailSignInLink = sendEmailSignInLink;
         window.clearVerifiedNeighbour = clearVerifiedNeighbour;
-        window.handleVoteToggle = handleVoteToggle;
-        window.confirmSwap = confirmSwap;
-        window.closeSwapSheet = closeSwapSheet;
+        window.handleVote = handleVote;
         window.jumpToExistingCard = jumpToExistingCard;
         window.switchMobilePane = switchMobilePane;
         window.setSortFilter = setSortFilter;

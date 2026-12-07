@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Society issues — MyPocket9</title>
+    <meta name="description" content="Open issues at DDA Karmayogi, Pocket 9, Narela. See what's being worked on and add your voice.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mypocket9.web.app/issues/">
+    <meta property="og:title" content="Society issues — DDA Karmayogi, Pocket 9">
+    <meta property="og:description" content="See open society issues, tap Me too on the ones that affect you, or report a new one.">
+    <meta property="og:image" content="https://mypocket9.web.app/pocket9-hero.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/app.css">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.2"></script>
+    <style>
+        html, body { background-color: #F8F9FB; color: #18203A; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+        :focus-visible { outline: 2px solid #3B5BDB; outline-offset: 2px; }
+    </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col pb-10">
+    <nav class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slatenavy-900/10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+            <a href="/" class="flex items-center gap-2 min-w-0 rounded-xl" title="MyPocket9 home">
+                <span class="w-8 h-8 rounded-xl bg-slatenavy-900 text-white flex items-center justify-center font-semibold">9</span>
+                <span class="font-semibold text-lg tracking-[-0.01em] truncate">MyPocket9</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="/naming-poll/" class="hidden sm:inline-flex h-9 items-center px-3 rounded-full text-sm text-slate-600 hover:text-slatenavy-900 hover:bg-slatenavy-50">Naming poll</a>
+                <button id="nav-signin" type="button" onclick="window.openSignIn()" class="h-9 px-4 rounded-full bg-slatenavy-900 text-white text-sm font-semibold">Sign in</button>
+                <button id="nav-user" type="button" onclick="window.openSignIn()" class="hidden h-9 pl-1 pr-3 rounded-full bg-white border border-slatenavy-900/10 text-sm font-medium items-center gap-2 max-w-[160px]">
+                    <span id="nav-avatar" class="w-7 h-7 rounded-full bg-brand-600 text-white text-xs font-semibold flex items-center justify-center">N</span>
+                    <span id="nav-name" class="truncate"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+        <header>
+            <p class="text-sm text-slate-500">DDA Karmayogi, Pocket 9, Narela</p>
+            <h1 class="mt-1 font-semibold text-[28px] sm:text-4xl leading-[1.1] tracking-[-0.02em]">Society issues</h1>
+            <p class="mt-3 text-[15px] sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                What needs fixing or deciding in Pocket 9. Tap <strong class="font-semibold text-slatenavy-900">Me too</strong> on issues that matter to you, so the most important ones rise to the top.
+            </p>
+            <div class="mt-5 flex items-end gap-6 sm:gap-8">
+                <div><div id="stat-open" class="text-2xl font-semibold tabular-nums leading-none">0</div><div class="mt-1.5 text-xs text-slate-500">Open</div></div>
+                <div><div id="stat-progress" class="text-2xl font-semibold tabular-nums leading-none text-brand-600">0</div><div class="mt-1.5 text-xs text-slate-500">In progress</div></div>
+                <div><div id="stat-done" class="text-2xl font-semibold tabular-nums leading-none text-sage-600">0</div><div class="mt-1.5 text-xs text-slate-500">Resolved</div></div>
+            </div>
+        </header>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex gap-1.5 overflow-x-auto" role="tablist" aria-label="Filter by status">
+                <button type="button" data-filter="active" class="filter-chip">Open &amp; in progress</button>
+                <button type="button" data-filter="resolved" class="filter-chip">Resolved</button>
+                <button type="button" data-filter="all" class="filter-chip">All</button>
+            </div>
+            <button type="button" onclick="window.toggleReportForm()" class="h-9 px-4 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold inline-flex items-center gap-1.5">
+                <i class="ph-bold ph-plus"></i> Report an issue
+            </button>
+        </div>
+
+        <form id="report-form" class="hidden mt-4 bg-white rounded-2xl border border-slatenavy-900/[.08] shadow-soft p-4 sm:p-5 space-y-3" novalidate>
+            <div>
+                <label for="r-title" class="block text-sm font-medium text-slatenavy-900 mb-1">What's the issue?</label>
+                <input id="r-title" maxlength="80" required placeholder="e.g., Street light near Tower 3 not working"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-stonecanvas border border-slatenavy-900/10 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-200">
+            </div>
+            <div>
+                <label for="r-details" class="block text-sm font-medium text-slatenavy-900 mb-1">Details <span class="text-slate-400 font-normal">(optional)</span></label>
+                <textarea id="r-details" maxlength="500" rows="3" placeholder="Where, since when, anything that helps"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-stonecanvas border border-slatenavy-900/10 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-200"></textarea>
+            </div>
+            <div>
+                <label for="r-category" class="block text-sm font-medium text-slatenavy-900 mb-1">Type</label>
+                <select id="r-category" class="w-full px-3.5 py-2.5 rounded-xl bg-stonecanvas border border-slatenavy-900/10 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"></select>
+            </div>
+            <p id="r-error" class="hidden text-sm text-rose-700"></p>
+            <div class="flex items-center justify-between gap-3 pt-1">
+                <p class="text-xs text-slate-500">You can report up to 3 issues. Organisers may merge duplicates.</p>
+                <button id="r-submit" type="submit" class="h-10 px-5 rounded-full bg-slatenavy-900 text-white text-sm font-semibold disabled:opacity-60">Report issue</button>
+            </div>
+        </form>
+
+        <ol id="issue-list" class="mt-5 space-y-3" aria-live="polite"></ol>
+        <p id="empty-state" class="hidden mt-8 text-center text-sm text-slate-500"></p>
+    </main>
+
+    <footer class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-10 text-sm text-slate-500 flex flex-wrap items-center justify-between gap-2">
+        <span>Informal and resident-led. Not affiliated with DDA or any RWA.</span>
+        <span id="sync-label" class="text-xs">Connecting…</span>
+    </footer>
+
+    <!-- Sign-in sheet -->
+    <div id="signin-modal" class="hidden fixed inset-0 z-50 bg-slatenavy-950/50 flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if (event.target === this) window.closeSignIn()">
+        <div class="bg-white w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl shadow-2xl px-5 pt-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-6">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <h2 id="si-title" class="font-semibold text-lg">Sign in</h2>
+                    <p id="si-sub" class="text-sm text-slate-500 mt-0.5">To add your voice or report an issue.</p>
+                </div>
+                <button type="button" onclick="window.closeSignIn()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100" aria-label="Close"><i class="ph-bold ph-x text-lg"></i></button>
+            </div>
+            <div id="si-out" class="mt-4 space-y-3">
+                <p id="si-note" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"></p>
+                <button id="btn-google" type="button" onclick="window.signInGoogle()" class="w-full h-12 rounded-2xl bg-slatenavy-900 text-white font-semibold text-sm">Continue with Google</button>
+                <div class="pt-3 border-t border-slate-100 space-y-2">
+                    <label for="si-email" class="block text-sm font-medium">Or get a sign-in link by email</label>
+                    <input id="si-email" type="email" autocomplete="email" placeholder="yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-stonecanvas border border-slatenavy-900/10 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200">
+                    <button id="btn-link" type="button" onclick="window.sendLink()" class="w-full h-10 rounded-xl border border-slatenavy-900/15 text-sm font-semibold">Email me a link</button>
+                    <p id="si-status" class="hidden text-xs"></p>
+                </div>
+            </div>
+            <div id="si-in" class="hidden mt-4 space-y-3">
+                <p class="text-sm text-slate-600">Signed in as <strong id="si-email-shown" class="font-semibold text-slatenavy-900"></strong></p>
+                <p class="text-xs text-slate-500">Edit your name and flat on the <a href="/naming-poll/" class="underline">naming poll</a> profile.</p>
+                <button type="button" onclick="window.doSignOut()" class="w-full h-10 rounded-xl border border-rose-200 text-rose-700 text-sm font-semibold">Sign out</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-root" class="fixed top-16 inset-x-0 z-[60] flex flex-col items-center gap-2 px-4 pointer-events-none"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged }
+            from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, getDoc, onSnapshot, runTransaction }
+            from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCdV7x2bogpPGcSGExnQW9E_6HLDoHr94I",
+            authDomain: "mypocket9.firebaseapp.com",
+            projectId: "mypocket9",
+            storageBucket: "mypocket9.firebasestorage.app",
+            messagingSenderId: "696710676037",
+            appId: "1:696710676037:web:5b605966d855391a3fed2c"
+        };
+        // UI hint only; firestore.rules is the real gate.
+        const ORGANISER_EMAILS = ['dikshuarya@gmail.com', 'aryadishagra@gmail.com'];
+        const MAX_REPORTS = 3;
+
+        const CATEGORIES = {
+            safety:      { label: 'Safety & security', cls: 'bg-rose-50 text-rose-700' },
+            maintenance: { label: 'Maintenance',       cls: 'bg-amber-50 text-amber-800' },
+            rules:       { label: 'Rules & policies',  cls: 'bg-brand-50 text-brand-700' },
+            facilities:  { label: 'Facilities',        cls: 'bg-sage-50 text-sage-700' }
+        };
+        const STATUS = {
+            open:        { label: 'Open',        cls: 'bg-amber-100 text-amber-900' },
+            in_progress: { label: 'In progress', cls: 'bg-brand-100 text-brand-700' },
+            resolved:    { label: 'Resolved',    cls: 'bg-sage-100 text-sage-700' }
+        };
+
+        // Starting list from the residents' group. Organisers update them by writing issues/{id}.
+        const SEED_ISSUES = [
+            ['seed-fire-safety',   'Fire safety equipment',                         'safety',      'Extinguishers, hydrants and alarms in every tower, and a check that they work.'],
+            ['seed-cctv',          'CCTV installation',                             'safety',      'Cameras at gates, lifts, parking and common areas.'],
+            ['seed-boundary-wall', 'Boundary wall',                                 'safety',      'Complete and repair the boundary wall around the pocket.'],
+            ['seed-security',      'Our own security guards at the gate',           'safety',      'Guards hired and managed by residents.'],
+            ['seed-malba',         'Policy for malba (debris) removal',             'rules',       'Who removes construction debris, where it goes, and by when.'],
+            ['seed-tenants',       'Guidelines for tenants',                        'rules',       'Registration, police verification and house rules for tenants.'],
+            ['seed-pets',          'Guidelines for pet owners',                     'rules',       'Leashes, cleaning up, and lift etiquette.'],
+            ['seed-work-hours',    'Working hours for interior work and thekedars', 'rules',       'Allow noisy work only from 9 AM to 8 PM.'],
+            ['seed-drains',        'Drain cleaning (naliyon ki safai)',             'maintenance', 'Regular cleaning of drains around the towers.'],
+            ['seed-gate-app',      'Gate app (MyGate or similar)',                  'facilities',  'An app for visitor entry, deliveries and staff attendance.'],
+            ['seed-parking',       'Parking allotment',                             'facilities',  'A fair system for allotting parking spots.']
+        ].map(([id, title, category, details], i) => ({
+            id, title, category, details, status: 'open', note: '', reporterName: 'Residents’ list', reporterUid: 'seed', createdAt: 1765065600000 + i
+        }));
+
+        let app, auth, db, user = null, profileName = '';
+        let settings = { coOrganiserEmails: [] };
+        let cloudIssues = new Map();
+        let votesByUid = {};
+        let issues = [];
+        let filter = 'active';
+        const busy = new Set();
+        let pendingAction = null;
+
+        const $ = id => document.getElementById(id);
+        const esc = s => { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; };
+
+        function toast(text, warn) {
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl text-sm font-medium shadow-lg ${warn ? 'bg-amber-50 text-amber-900 border border-amber-200' : 'bg-slatenavy-900 text-white'}`;
+            el.textContent = text;
+            $('toast-root').appendChild(el);
+            setTimeout(() => el.remove(), 3200);
+        }
+
+        const signedIn = () => !!(user && user.email && user.emailVerified);
+        const isOrganiser = () => signedIn() && [...ORGANISER_EMAILS, ...(settings.coOrganiserEmails || [])]
+            .some(e => (e || '').toLowerCase() === user.email.toLowerCase());
+
+        // ------------------------------------------------------------ data
+        function rebuild() {
+            const map = new Map(SEED_ISSUES.map(s => [s.id, { ...s }]));
+            cloudIssues.forEach((raw, id) => map.set(id, { ...(map.get(id) || {}), ...raw, id }));
+            const counts = {};
+            Object.entries(votesByUid).forEach(([uid, v]) => Object.keys(v.picks || {}).forEach(id => {
+                (counts[id] = counts[id] || new Set()).add(uid);
+            }));
+            issues = [...map.values()].filter(i => !i.hidden).map(i => ({ ...i, meToo: counts[i.id] ? counts[i.id].size : 0, mine: !!(user && counts[i.id] && counts[i.id].has(user.uid)) }));
+            render();
+        }
+
+        // ------------------------------------------------------------ render
+        function render() {
+            $('stat-open').textContent = issues.filter(i => i.status === 'open').length;
+            $('stat-progress').textContent = issues.filter(i => i.status === 'in_progress').length;
+            $('stat-done').textContent = issues.filter(i => i.status === 'resolved').length;
+
+            document.querySelectorAll('.filter-chip').forEach(b => {
+                const on = b.dataset.filter === filter;
+                b.className = `filter-chip h-9 px-3.5 rounded-full text-sm whitespace-nowrap transition ${on ? 'bg-slatenavy-900 text-white font-semibold' : 'bg-white border border-slatenavy-900/10 text-slate-600 hover:text-slatenavy-900'}`;
+                b.setAttribute('aria-pressed', on);
+            });
+
+            const order = { in_progress: 0, open: 1, resolved: 2 };
+            const list = issues
+                .filter(i => filter === 'all' || (filter === 'resolved' ? i.status === 'resolved' : i.status !== 'resolved'))
+                .sort((a, b) => (order[a.status] - order[b.status]) || (b.meToo - a.meToo) || (a.createdAt - b.createdAt));
+
+            $('empty-state').classList.toggle('hidden', list.length > 0);
+            $('empty-state').textContent = filter === 'resolved' ? 'Nothing resolved yet.' : 'No open issues.';
+            const org = isOrganiser();
+
+            $('issue-list').innerHTML = list.map(i => {
+                const cat = CATEGORIES[i.category] || CATEGORIES.facilities;
+                const st = STATUS[i.status] || STATUS.open;
+                return `
+                <li class="bg-white rounded-2xl border ${i.mine ? 'border-brand-200' : 'border-slatenavy-900/[.07]'} shadow-soft p-4 sm:p-5">
+                    <div class="flex items-start gap-3 sm:gap-4">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${st.cls}">${st.label}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${cat.cls}">${cat.label}</span>
+                            </div>
+                            <h3 class="mt-2 font-semibold text-[17px] leading-snug tracking-[-0.01em] ${i.status === 'resolved' ? 'text-slate-500' : 'text-slatenavy-900'}">${esc(i.title)}</h3>
+                            ${i.details ? `<p class="mt-1 text-sm text-slate-600 leading-relaxed">${esc(i.details)}</p>` : ''}
+                            ${i.note ? `<p class="mt-3 text-sm rounded-xl bg-slatenavy-50 px-3 py-2 text-slatenavy-800"><span class="font-semibold">Update:</span> ${esc(i.note)}</p>` : ''}
+                            ${i.reporterUid !== 'seed' ? `<p class="mt-2 text-xs text-slate-500">Reported by ${esc(i.reporterName || 'a neighbour')}</p>` : ''}
+                        </div>
+                        <button type="button" data-metoo="${esc(i.id)}" aria-pressed="${i.mine}" ${busy.has(i.id) || i.status === 'resolved' ? 'disabled' : ''}
+                            class="shrink-0 w-[68px] rounded-xl py-2 flex flex-col items-center transition active:scale-95 disabled:opacity-50 ${i.mine ? 'bg-brand-600 text-white' : 'bg-slatenavy-50 text-slatenavy-900 hover:bg-brand-50'}">
+                            <span class="text-lg font-semibold tabular-nums leading-none">${i.meToo}</span>
+                            <span class="mt-1 text-[11px] font-medium ${i.mine ? 'text-white/90' : 'text-slate-500'}">${i.mine ? 'You too' : 'Me too'}</span>
+                        </button>
+                    </div>
+                    ${org ? `
+                    <div class="mt-4 pt-3 border-t border-dashed border-slatenavy-900/10 flex flex-wrap items-center gap-2">
+                        <select data-status="${esc(i.id)}" class="h-9 px-2.5 rounded-lg bg-stonecanvas border border-slatenavy-900/10 text-sm">
+                            ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === i.status ? 'selected' : ''}>${v.label}</option>`).join('')}
+                        </select>
+                        <input data-note="${esc(i.id)}" value="${esc(i.note || '')}" maxlength="280" placeholder="Update for residents" class="flex-1 min-w-[160px] h-9 px-3 rounded-lg bg-stonecanvas border border-slatenavy-900/10 text-sm">
+                        <button type="button" data-save="${esc(i.id)}" class="h-9 px-3.5 rounded-lg bg-slatenavy-900 text-white text-sm font-semibold">Save</button>
+                        <button type="button" data-hide="${esc(i.id)}" class="h-9 px-3 rounded-lg text-rose-700 text-sm hover:bg-rose-50">Hide</button>
+                    </div>` : ''}
+                </li>`;
+            }).join('');
+
+            $('nav-signin').classList.toggle('hidden', signedIn());
+            $('nav-user').classList.toggle('hidden', !signedIn());
+            $('nav-user').classList.toggle('inline-flex', signedIn());
+            if (signedIn()) {
+                $('nav-name').textContent = profileName || user.email;
+                $('nav-avatar').textContent = (profileName || user.email).charAt(0).toUpperCase();
+            }
+        }
+
+        // ------------------------------------------------------------ actions
+        function requireSignIn(action) {
+            if (signedIn()) return true;
+            pendingAction = action;
+            window.openSignIn();
+            return false;
+        }
+
+        async function toggleMeToo(id) {
+            if (!requireSignIn(() => toggleMeToo(id)) || busy.has(id)) return;
+            busy.add(id); render();
+            try {
+                const ref = doc(db, 'issueVotes', user.uid);
+                await runTransaction(db, async tx => {
+                    const snap = await tx.get(ref);
+                    const picks = { ...((snap.exists() && snap.data().picks) || {}) };
+                    if (picks[id]) delete picks[id]; else picks[id] = Date.now();
+                    tx.set(ref, { picks, updatedAt: Date.now() });
+                });
+            } catch (err) {
+                console.error(err);
+                toast('Not saved. Check your connection and try again.', true);
+            } finally {
+                busy.delete(id); render();
+            }
+        }
+
+        async function submitReport(e) {
+            e?.preventDefault();
+            if (!requireSignIn(() => submitReport())) return;
+            const title = $('r-title').value.trim().replace(/\s+/g, ' ');
+            const details = $('r-details').value.trim();
+            const err = msg => { $('r-error').textContent = msg; $('r-error').classList.remove('hidden'); };
+            $('r-error').classList.add('hidden');
+            if (title.length < 4) return err('Describe the issue in a few words (4+ characters).');
+            if (/https?:\/\/|www\.|<[^>]*>/i.test(title + details)) return err('Please remove links or HTML.');
+            const mine = new Set([...cloudIssues.keys()].filter(id => id.startsWith(user.uid + '_')));
+            const id = [1, 2, 3].map(n => `${user.uid}_${n}`).find(x => !mine.has(x));
+            if (!id) return err(`You've already reported ${MAX_REPORTS} issues.`);
+            $('r-submit').disabled = true;
+            try {
+                await setDoc(doc(db, 'issues', id), {
+                    title, details, category: $('r-category').value, status: 'open',
+                    reporterName: (profileName || 'Neighbour').slice(0, 40), reporterUid: user.uid, createdAt: Date.now()
+                });
+                $('report-form').reset();
+                $('report-form').classList.add('hidden');
+                filter = 'active';
+                toast('Issue reported. Thank you.');
+            } catch (ex) {
+                console.error(ex);
+                err('Not saved. Check your connection and try again.');
+            } finally {
+                $('r-submit').disabled = false;
+            }
+        }
+
+        async function organiserWrite(id, patch, msg) {
+            try {
+                await setDoc(doc(db, 'issues', id), { ...patch, updatedAt: Date.now() }, { merge: true });
+                toast(msg);
+            } catch (ex) {
+                console.error(ex);
+                toast('Not saved. Your account may not have organiser rights.', true);
+            }
+        }
+
+        $('issue-list').addEventListener('click', e => {
+            const t = e.target.closest('button');
+            if (!t) return;
+            if (t.dataset.metoo) toggleMeToo(t.dataset.metoo);
+            if (t.dataset.save) {
+                const id = t.dataset.save;
+                const status = document.querySelector(`[data-status="${CSS.escape(id)}"]`).value;
+                const note = document.querySelector(`[data-note="${CSS.escape(id)}"]`).value.trim().slice(0, 280);
+                organiserWrite(id, { status, note }, 'Issue updated.');
+            }
+            if (t.dataset.hide && confirm('Hide this issue from residents?')) organiserWrite(t.dataset.hide, { hidden: true }, 'Issue hidden.');
+        });
+        document.querySelectorAll('.filter-chip').forEach(b => b.addEventListener('click', () => { filter = b.dataset.filter; render(); }));
+        $('report-form').addEventListener('submit', submitReport);
+        $('r-category').innerHTML = Object.entries(CATEGORIES).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+        window.toggleReportForm = () => {
+            if (!requireSignIn(() => window.toggleReportForm())) return;
+            $('report-form').classList.toggle('hidden');
+            if (!$('report-form').classList.contains('hidden')) $('r-title').focus();
+        };
+
+        // ------------------------------------------------------------ auth
+        window.openSignIn = () => {
+            $('si-out').classList.toggle('hidden', signedIn());
+            $('si-in').classList.toggle('hidden', !signedIn());
+            $('si-title').textContent = signedIn() ? 'Your account' : 'Sign in';
+            if (signedIn()) $('si-email-shown').textContent = user.email;
+            if (/FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(navigator.userAgent) && !signedIn()) {
+                $('si-note').textContent = 'In WhatsApp’s browser Google sign-in may not work. Open this page in Chrome/Safari, or use the email link.';
+                $('si-note').classList.remove('hidden');
+            }
+            $('signin-modal').classList.remove('hidden');
+        };
+        window.closeSignIn = () => { $('signin-modal').classList.add('hidden'); pendingAction = null; };
+        window.signInGoogle = async () => {
+            try {
+                const p = new GoogleAuthProvider();
+                p.setCustomParameters({ prompt: 'select_account' });
+                await signInWithPopup(auth, p);
+            } catch (err) {
+                console.error(err);
+                $('si-note').textContent = 'Google sign-in didn’t open. Use the email link, or open this page in Chrome/Safari.';
+                $('si-note').classList.remove('hidden');
+            }
+        };
+        window.sendLink = async () => {
+            const email = $('si-email').value.trim().toLowerCase();
+            const st = $('si-status');
+            const say = (t, bad) => { st.textContent = t; st.className = `text-xs ${bad ? 'text-rose-700' : 'text-sage-700'}`; };
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('Enter a valid email address.', true);
+            try {
+                await sendSignInLinkToEmail(auth, email, { url: location.origin + location.pathname, handleCodeInApp: true });
+                localStorage.setItem('p9_email_for_signin', email);
+                say(`Link sent to ${email}. Open it on this phone (check Spam too).`);
+            } catch (err) {
+                console.error(err);
+                say(err?.code === 'auth/quota-exceeded' ? 'Daily email limit reached. Use Google sign-in or try tomorrow.' : 'Could not send the link. Try again.', true);
+            }
+        };
+        window.doSignOut = async () => { await signOut(auth); window.closeSignIn(); toast('Signed out.'); };
+
+        async function loadProfile(u) {
+            const fallback = (u.displayName || u.email.split('@')[0]).replace(/[._\d-]+/g, ' ').trim().slice(0, 36) || 'Neighbour';
+            try {
+                const ref = doc(db, 'users', u.uid);
+                const snap = await getDoc(ref);
+                if (snap.exists()) profileName = snap.data().name || fallback;
+                else { profileName = fallback; await setDoc(ref, { name: fallback, email: u.email.toLowerCase(), flat: '', updatedAt: Date.now() }); }
+            } catch (err) { console.error(err); profileName = fallback; }
+        }
+
+        async function boot() {
+            render();
+            app = initializeApp(FIREBASE_CONFIG);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            if (isSignInWithEmailLink(auth, location.href)) {
+                const email = localStorage.getItem('p9_email_for_signin') || prompt('Confirm the email you requested the link for:');
+                if (email) {
+                    try { await signInWithEmailLink(auth, email.trim().toLowerCase(), location.href); localStorage.removeItem('p9_email_for_signin'); }
+                    catch (err) { console.error(err); toast('That sign-in link expired or was already used.', true); }
+                }
+                history.replaceState(null, '', location.pathname);
+            }
+
+            onSnapshot(doc(db, 'config', 'settings'), s => { settings = { coOrganiserEmails: [], ...(s.data() || {}) }; render(); }, err => console.error(err));
+            onSnapshot(collection(db, 'issues'), snap => {
+                cloudIssues = new Map(); snap.forEach(d => cloudIssues.set(d.id, d.data()));
+                $('sync-label').textContent = 'Live'; rebuild();
+            }, err => { console.error(err); $('sync-label').textContent = 'Offline'; });
+            onSnapshot(collection(db, 'issueVotes'), snap => {
+                votesByUid = {}; snap.forEach(d => { votesByUid[d.id] = d.data(); }); rebuild();
+            }, err => console.error(err));
+
+            onAuthStateChanged(auth, async u => {
+                user = (u && u.email && u.emailVerified) ? u : null;
+                if (user) {
+                    await loadProfile(user);
+                    $('signin-modal').classList.add('hidden');
+                    const act = pendingAction; pendingAction = null;
+                    if (act) act();
+                } else profileName = '';
+                rebuild();
+            });
+        }
+        boot();
+    </script>
+</body>
+</html>

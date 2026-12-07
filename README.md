@@ -9,13 +9,14 @@ Not affiliated with DDA or any RWA.
 | Path | What it is |
 |---|---|
 | `/` | Home page for the society |
-| `/naming-poll/` | Society naming poll: suggest up to 2 names, vote for up to 3 |
+| `/naming-poll/` | Society naming poll: suggest up to 2 names, vote each name up or down (one vote per name) |
+| `/issues/` | Society issues: status per issue, residents tap "Me too", report up to 3 new issues |
 
 ## How it works
 
 - Static pages on **Firebase Hosting**; data in **Cloud Firestore** (Delhi region).
 - Sign-in with Google or a passwordless email link (Firebase Auth).
-- All limits (3 votes, 2 suggestions, organiser-only moderation) are enforced in
+- All limits (one vote per name, 2 suggestions, 3 issue reports, organiser-only moderation) are enforced in
   [`firestore.rules`](firestore.rules), not just in the page.
 - Voter emails and flat numbers are private: only the voter and organisers can read them.
 
@@ -24,7 +25,9 @@ Firestore layout:
 | Collection | Who can read | Contents |
 |---|---|---|
 | `names/{id}` | everyone | suggestions; a resident's ids are `{uid}_1`, `{uid}_2` |
-| `votes/{uid}` | everyone | `{picks: {nameId: timestampMs}}`, max 3 picks |
+| `votes/{uid}` | everyone | `{picks: {nameId: 1 or -1}, times: {nameId: ms}}` |
+| `issues/{id}` | everyone | resident-reported issues (`{uid}_1..3`) and organiser updates to the starting list |
+| `issueVotes/{uid}` | everyone | `{picks: {issueId: ms}}` "Me too" marks |
 | `users/{uid}` | owner + organisers | name, verified email, optional flat |
 | `config/settings` | everyone | poll open/closed, co-organisers, hero photo |
 
