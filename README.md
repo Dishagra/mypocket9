@@ -11,8 +11,6 @@ Not affiliated with DDA or any RWA.
 | `/` | Home page for the society |
 | `/naming-poll/` | Society naming poll: suggest up to 2 names, vote for up to 3 |
 
-Planned next: society issue tracker, gate passes with one-time codes.
-
 ## How it works
 
 - Static pages on **Firebase Hosting**; data in **Cloud Firestore** (Delhi region).
