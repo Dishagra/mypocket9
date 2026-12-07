@@ -918,6 +918,66 @@
                 frozenReason: '',
                 hidden: false,
                 createdAt: 1796648400000
+            },
+            {
+                id: 'seed-ivory-heights',
+                name: 'Ivory Heights',
+                meaning: 'Inspired by Pocket 9’s sunlit cream-ivory towers, open views, and welcoming elevation.',
+                proposerName: 'Starter shortlist',
+                proposerEmail: '',
+                proposerFlat: 'Pocket 9',
+                proposerUid: 'seed_init',
+                seedVotes: 0,
+                voters: {},
+                velocityFrozen: false,
+                frozenReason: '',
+                hidden: false,
+                createdAt: 1735689600000
+            },
+            {
+                id: 'seed-prestige-enclave',
+                name: 'Prestige Enclave',
+                meaning: 'Reflects warm community pride, peaceful green surroundings, and a well-knit residential pocket.',
+                proposerName: 'Starter shortlist',
+                proposerEmail: '',
+                proposerFlat: 'Pocket 9',
+                proposerUid: 'seed_init',
+                seedVotes: 0,
+                voters: {},
+                velocityFrozen: false,
+                frozenReason: '',
+                hidden: false,
+                createdAt: 1735689601000
+            },
+            {
+                id: 'seed-celestia-residency',
+                name: 'Celestia Residency',
+                meaning: 'Celebrates wide open skies, breezy balconies, and serene family living in Narela.',
+                proposerName: 'Starter shortlist',
+                proposerEmail: '',
+                proposerFlat: 'Pocket 9',
+                proposerUid: 'seed_init',
+                seedVotes: 0,
+                voters: {},
+                velocityFrozen: false,
+                frozenReason: '',
+                hidden: false,
+                createdAt: 1735689602000
+            },
+            {
+                id: 'seed-aurelia-heights',
+                name: 'Aurelia Heights',
+                meaning: 'Meaning "Golden", echoing the warm terracotta-gold facade accents and morning sunshine.',
+                proposerName: 'Starter shortlist',
+                proposerEmail: '',
+                proposerFlat: 'Pocket 9',
+                proposerUid: 'seed_init',
+                seedVotes: 0,
+                voters: {},
+                velocityFrozen: false,
+                frozenReason: '',
+                hidden: false,
+                createdAt: 1735689603000
             }
         ];
 
@@ -1261,7 +1321,7 @@
                             <span class="w-6 h-6 rounded-full ${medal[Math.min(rInfo.rank - 1, 4)]} text-[11px] font-bold flex items-center justify-center shrink-0">${rInfo.rank}</span>
                             <span class="min-w-0 flex-1">
                                 <span class="flex items-center justify-between gap-2">
-                                    <span class="font-semibold text-sm text-slatenavy-900 truncate">${escapeHTML(item.name)}${my ? `<span class="ml-1.5 text-[10px] font-semibold ${my === 1 ? 'text-brand-600' : 'text-rose-600'}">${my === 1 ? 'you ▲' : 'you ▼'}</span>` : ''}</span>
+                                    <span class="font-semibold text-sm text-slatenavy-900 truncate">${escapeHTML(item.name)}${my === 1 ? `<i class="ph-fill ph-thumbs-up ml-1.5 text-[11px] text-brand-600" title="You upvoted this"></i>` : ''}</span>
                                     <span class="text-sm font-semibold tabular-nums ${score > 0 ? 'text-brand-700' : 'text-slate-400'}">${score}</span>
                                 </span>
                                 <span class="mt-1.5 block h-1.5 rounded-full bg-slatenavy-50 overflow-hidden">
@@ -1312,7 +1372,7 @@
 
                 if (currentSort === 'mine' && !searchQuery.trim()) {
                     emptyTitle.textContent = 'You haven’t voted on any names yet';
-                    emptySub.textContent = 'Tap the arrow on any name to upvote it.';
+                    emptySub.textContent = 'Tap the thumbs up on any name to upvote it.';
                     emptyCta.classList.add('hidden');
                 } else {
                     emptyTitle.textContent = `No matches for "${searchQuery.trim()}"`;
@@ -1324,12 +1384,15 @@
 
             emptyBox.classList.add('hidden');
 
+            const rankCounts = new Map();
+            rankLookup.forEach(r => rankCounts.set(r.rank, (rankCounts.get(r.rank) || 0) + 1));
             cardsContainer.innerHTML = list.map(item => {
                 const rInfo = rankLookup.get(item.id) || { rank: 99, tied: false };
                 const score = getVoteCount(item);
                 const ups = getUpCount(item);
                 const my = getMyVote(item);
-                const showMedal = currentSort === 'top' && rInfo.rank <= 3 && score > 0;
+                const showMedal = rInfo.rank <= 3 && score > 0;
+                const isTie = (rankCounts.get(rInfo.rank) || 0) > 1;
                 const medal = ['bg-[#FDF3D7] text-[#7A5A00] border-[#F5C451]', 'bg-[#EEF1F6] text-[#3B4457] border-[#C9D0DC]', 'bg-[#FBEBDD] text-[#7A4420] border-[#E8B58C]'][rInfo.rank - 1];
                 const by = [item.proposerName, item.proposerFlat && item.proposerFlat !== 'Pocket 9' ? item.proposerFlat : '']
                     .filter(Boolean).map(escapeHTML).join(', ');
@@ -1340,15 +1403,18 @@
                     <div class="min-w-0 flex-1 py-1">
                         <div class="flex flex-wrap items-center gap-2">
                             <h4 class="font-display font-semibold text-[17px] tracking-[-0.01em] text-slatenavy-900 leading-snug">${escapeHTML(item.name)}</h4>
-                            ${showMedal ? `<span class="px-2 py-0.5 rounded-full border ${medal} text-[11px] font-semibold">#${rInfo.rank}${rInfo.tied ? ' tie' : ''}</span>` : ''}
                             ${item.velocityFrozen ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-semibold">Under review</span>' : ''}
                         </div>
                         ${item.meaning ? `<p class="mt-1 text-sm text-slate-600 leading-relaxed line-clamp-2">${escapeHTML(item.meaning)}</p>` : ''}
                         <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
-                            <span class="inline-flex items-center gap-1" title="Upvotes"><i class="ph-bold ph-arrow-up text-brand-600"></i>${ups} ${ups === 1 ? 'upvote' : 'upvotes'}</span>
+                            <span class="inline-flex items-center gap-1" title="Upvotes"><i class="ph-bold ph-thumbs-up text-brand-600"></i>${ups} ${ups === 1 ? 'upvote' : 'upvotes'}</span>
                             ${isOwnSuggestion(item) ? '<span class="px-1.5 py-0.5 rounded-md bg-slatenavy-50 text-slatenavy-800 font-medium">Your suggestion</span>' : ''}
                             ${by ? `<span class="truncate">Suggested by ${by}</span>` : ''}
                         </div>
+                    </div>
+                    <div class="shrink-0 self-start flex flex-col items-center justify-center min-w-[48px] h-[52px] px-1.5 rounded-xl border ${showMedal ? medal : 'bg-stonecanvas border-transparent text-slate-500'}" title="Current rank${isTie ? ' (tied)' : ''}">
+                        <span class="text-[10px] font-medium leading-none opacity-80">${isTie ? 'Tied' : 'Rank'}</span>
+                        <span class="mt-1 text-[17px] font-semibold tabular-nums leading-none">#${rInfo.rank}</span>
                     </div>
                 </article>`;
             }).join('');
@@ -1373,7 +1439,7 @@
             return `
             <button type="button" ${dis} onclick="window.handleVote('${item.id}', 1)" aria-pressed="${my === 1}" aria-label="${my === 1 ? 'Remove upvote for' : 'Upvote'} ${name}" title="${title}"
                 class="shrink-0 w-12 self-start flex flex-col items-center justify-center gap-0.5 py-2 rounded-xl border transition active:scale-95 disabled:cursor-not-allowed ${locked && !own ? 'opacity-60' : ''} ${cls}">
-                <i class="${my === 1 ? 'ph-fill' : 'ph-bold'} ph-arrow-fat-up text-[18px]"></i>
+                <i class="${my === 1 ? 'ph-fill' : 'ph-bold'} ph-thumbs-up text-[19px]"></i>
                 <span class="text-[15px] font-semibold tabular-nums leading-5">${busy ? '…' : score}</span>
             </button>`;
         }
